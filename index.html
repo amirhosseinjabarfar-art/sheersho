@@ -3962,69 +3962,29 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
 (function(){
  const $=id=>document.getElementById(id);
  function maskFor(answer){return String(answer||'').split(' ').map(part=>part?'—'.repeat([...part].length):' ').join('')}
- function syncMirror(){
-   const input=$('gatherAnswer'),mirror=$('gatherInlineAnswer');
-   if(!input||!mirror)return;
-   mirror.textContent=input.value||mirror.dataset.mask||'';
-   mirror.classList.toggle('has-value',!!input.value.trim());
- }
+ function syncMirror(){const input=$('gatherAnswer'),mirror=$('gatherInlineAnswer');if(!input||!mirror)return;mirror.textContent=input.value||mirror.dataset.mask||'';mirror.classList.toggle('has-value',!!input.value.trim())}
  const previousBegin=window.beginGatherTurn;
  window.beginGatherTurn=function(){
-   if(typeof previousBegin==='function')previousBegin.apply(this,arguments);
-   if(gather.mode==='multiple')return;
-   const q=gather.questions?.[gather.index];if(!q)return;
-   const input=$('gatherAnswer'),field=$('gatherAnswerField'),question=$('gatherQuestion');
-   if(!input||!field||!question)return;
-   const mask=maskFor(q.answers?.[0]||'________');
-   question.innerHTML='<div class="poem-line gather-mirror-poem">'+esc(q.line).replace('___','<span id="gatherInlineAnswer" class="poem-gap gather-inline-mirror" aria-live="polite"></span>')+'</div>';
-   const mirror=$('gatherInlineAnswer');if(mirror){mirror.dataset.mask=mask;mirror.textContent=mask}
-   field.classList.remove('hidden');field.style.display='';
-   const label=field.querySelector('label');if(label)label.textContent='پاسخ را در کادر زیر تایپ کن';
-   input.value='';input.disabled=false;input.placeholder='پاسخت را اینجا بنویس';
-   input.oninput=syncMirror;
-   $('gatherSubmitBtn')?.classList.remove('hidden');
-   $('gatherChoiceButtons')?.classList.add('hidden');
-   $('gatherSkipBtn')?.remove();
-   input.focus();
+  if(typeof previousBegin==='function')previousBegin.apply(this,arguments);
+  if(gather.mode==='multiple'||gather.mode==='truefalse')return;
+  const q=gather.questions?.[gather.index],input=$('gatherAnswer'),field=$('gatherAnswerField'),question=$('gatherQuestion');
+  if(!input||!field||!question||!q)return;
+  const mask=maskFor(q.answers?.[0]||'________');
+  question.innerHTML='<div class="poem-line gather-mirror-poem">'+esc(q.line).replace('___','<span id="gatherInlineAnswer" class="poem-gap gather-inline-mirror" aria-live="polite"></span>')+'</div>';
+  const mirror=$('gatherInlineAnswer');if(mirror){mirror.dataset.mask=mask;mirror.textContent=mask}
+  field.classList.remove('hidden');field.style.display='';
+  const label=field.querySelector('label');if(label)label.textContent='پاسخ را در کادر زیر تایپ کن';
+  input.value='';input.disabled=false;input.placeholder='پاسخت را اینجا بنویس';input.oninput=syncMirror;
+  $('gatherSubmitBtn')?.classList.remove('hidden');$('gatherChoiceButtons')?.classList.add('hidden');$('gatherSkipBtn')?.remove();input.focus();
  };
  const prevRender=window.renderGatherQuestion;
- window.renderGatherQuestion=function(){
-   if(typeof prevRender==='function')prevRender.apply(this,arguments);
-   $('gatherSkipBtn')?.remove();
- <div id="beytoStoreIntro" aria-hidden="true" onclick="if(event.target===this)closeBeytoStoreIntro()">
- <div class="by-store-intro-card">
-  <div class="by-store-orbit"></div>
-  <button class="by-store-close" type="button" onclick="closeBeytoStoreIntro()" aria-label="بستن">×</button>
-  <div class="by-store-mark">ب</div>
-  <span class="pill">BEYTO • OFFICIAL STORE</span>
-  <h2>فروشگاه اینترنتی بیتو</h2>
-  <p>برای خرید محصولات و بسته‌های اختصاصی بیتو، وارد فروشگاه اینترنتی شو.</p>
-  <button class="by-store-open" type="button" onclick="window.location.href='https://amirhosseinjabarfar-art.github.io/beytooshop/'">ورود به فروشگاه <span>←</span></button>
- </div>
-</div>
-<script id="beyto-store-intro-script">
-function openBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
-</script>
-  const field=$('gatherAnswerField');if(field)field.style.display='';
- };
- // Recalculate display from the canonical team score array after each judge decision.
+ window.renderGatherQuestion=function(){if(typeof prevRender==='function')prevRender.apply(this,arguments);$('gatherSkipBtn')?.remove();const field=$('gatherAnswerField');if(field)field.style.display=''};
  const prevJudge=window.judgeGatherAnswer;
  window.judgeGatherAnswer=function(correct){
-   const before=(gather.scores||[]).slice();
-   if(typeof prevJudge==='function')prevJudge.apply(this,arguments);
-   try{
-     const Audio=window.AudioContext||window.webkitAudioContext;
-     if(Audio){const c=new Audio(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=correct?880:180;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.09,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.23);o.onended=()=>c.close()}
-   }catch(e){}
-   const box=$('gatherScoreCards');
-   if(box&&Array.isArray(gather.players)){
-     const high=Math.max(0,...gather.scores.map(Number));
-     box.innerHTML=gather.players.map((name,i)=>'<div class="gather-score-card '+(Number(gather.scores[i])===high?'leader':'')+'"><div class="score-crown">'+(Number(gather.scores[i])===high?'♛':'')+'</div><div class="score-name">'+esc(name)+'</div><div class="score-value">'+fmt(Number(gather.scores[i])||0)+' <small>امتیاز</small></div></div>').join('');
-   }
+  if(typeof prevJudge==='function')prevJudge.apply(this,arguments);
+  try{const Audio=window.AudioContext||window.webkitAudioContext;if(Audio){const c=new Audio(),o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=correct?880:180;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.09,c.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.23);o.onended=()=>c.close()}}catch(e){}
+  const box=$('gatherScoreCards');if(box&&Array.isArray(gather.players)){const high=Math.max(0,...gather.scores.map(Number));box.innerHTML=gather.players.map((name,i)=>'<div class="gather-score-card '+(Number(gather.scores[i])===high?'leader':'')+'"><div class="score-crown">'+(Number(gather.scores[i])===high?'♛':'')+'</div><div class="score-name">'+esc(name)+'</div><div class="score-value">'+fmt(Number(gather.scores[i])||0)+' <small>امتیاز</small></div></div>').join('')}
  };
- // No skip action should remain available in any game section.
  document.querySelectorAll('#gatherSkipBtn').forEach(x=>x.remove());
 })();
 </script>
