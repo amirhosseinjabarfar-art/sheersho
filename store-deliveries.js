@@ -154,6 +154,15 @@
     } catch (error) { const root = document.getElementById("adminDeliveryRows"); if (root) root.textContent = error.message; }
   };
 
+  window.adminLoadFrames = async function () {
+    const select = document.getElementById("deliveryFrameId");
+    if (!select || !adminPasswordSession) return;
+    try {
+      const data = await api(ADMIN_API, { action: "store-frame-list", password: adminPasswordSession }, SUPABASE_KEY);
+      select.innerHTML = '<option value="">انتخاب قاب</option>' + (data.frames || []).map(frame => '<option value="' + frame.id + '">' + esc(frame.name) + ' · ' + Number(frame.price_coins || 0).toLocaleString("fa-IR") + ' سکه</option>').join("");
+    } catch (error) { select.innerHTML = '<option value="">دریافت قاب‌ها ناموفق بود</option>'; }
+  };
+
   const oldGo = window.go;
   if (typeof oldGo === "function") window.go = function (page) {
     const result = oldGo.apply(this, arguments);
@@ -163,7 +172,7 @@
   const oldSelect = window.selectAdminUser;
   if (typeof oldSelect === "function") window.selectAdminUser = function (id) {
     const result = oldSelect.apply(this, arguments);
-    setTimeout(window.adminLoadStoreDeliveries, 100);
+    setTimeout(window.adminLoadStoreDeliveries, 100);\n    setTimeout(window.adminLoadFrames, 100);
     return result;
   };
 })();
