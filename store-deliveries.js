@@ -15,6 +15,30 @@
     @keyframes storeDeliveryIn{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
   `;
   document.head.appendChild(css);
+  function playStudioLightSound() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+      osc.type = "sine";
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1500, ctx.currentTime);
+      osc.frequency.setValueAtTime(220, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(740, ctx.currentTime + 0.48);
+      osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.82);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+      osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.92);
+      osc.onended = () => ctx.close();
+    } catch (_) {}
+  }
+  playStudioLightSound();
+
 
   function ensureGoldenScreen() {
     if (document.getElementById("beytoGoldenTicket")) return;
