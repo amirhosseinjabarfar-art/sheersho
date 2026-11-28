@@ -24,10 +24,10 @@
     document.body.appendChild(el);
   }
   async function userRequest(payload) {
-    if (!window.accessToken) throw new Error("برای دریافت بسته وارد حساب بیتو شو.");
+    if (!accessToken) throw new Error("برای دریافت بسته وارد حساب بیتو شو.");
     const response = await fetch(deliveryEndpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", apikey: window.SUPABASE_KEY, Authorization: "Bearer " + window.accessToken },
+      headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + accessToken },
       body: JSON.stringify(payload)
     });
     const data = await response.json().catch(() => ({}));
@@ -36,7 +36,7 @@
   }
   window.loadStoreDeliveries = async function () {
     const root = document.getElementById("storeDeliveryList");
-    if (!root || !window.sessionUser) return;
+    if (!root || !sessionUser) return;
     root.innerHTML = '<div class="empty">در حال دریافت بسته‌ها…</div>';
     try {
       const data = await userRequest({ action: "list" });
@@ -52,22 +52,22 @@
           : item.item_type === "golden_ticket" && item.status === "claimed"
             ? '<button class="btn" onclick="openBeytoGoldenTicket(\'' + item.id + '\')">باز کردن بلیط طلایی</button>'
             : '<button class="btn secondary" disabled>' + (item.status === "activated" ? "فعال شده ✓" : "در حساب ثبت شد ✓") + '</button>';
-        return '<article class="store-delivery-card" style="animation-delay:' + Math.min(index * 65, 390) + 'ms"><span class="status">' + status + '</span><h4>✦ ' + window.esc(item.title || "بسته بیتو") + '</h4><p>' + window.esc(details) + '</p>' + action + '</article>';
+        return '<article class="store-delivery-card" style="animation-delay:' + Math.min(index * 65, 390) + 'ms"><span class="status">' + status + '</span><h4>✦ ' + esc(item.title || "بسته بیتو") + '</h4><p>' + esc(details) + '</p>' + action + '</article>';
       }).join("");
     } catch (error) {
-      root.innerHTML = '<div class="notice error">' + window.esc(error.message) + '</div>';
+      root.innerHTML = '<div class="notice error">' + esc(error.message) + '</div>';
     }
   };
   window.claimBeytoStoreDelivery = async function (id) {
     try {
       const data = await userRequest({ action: "claim", delivery_id: id });
-      if (typeof window.refreshRemoteProfile === "function") await window.refreshRemoteProfile();
-      if (typeof window.refreshVip === "function") await window.refreshVip();
-      if (typeof window.renderProfile === "function") window.renderProfile();
+      if (typeof refreshRemoteProfile === "function") await refreshRemoteProfile();
+      if (typeof refreshVip === "function") await refreshVip();
+      if (typeof renderProfile === "function") renderProfile();
       await window.loadStoreDeliveries();
       if (data.delivery && data.delivery.item_type === "golden_ticket") window.openBeytoGoldenTicket(id);
-      if (typeof window.toast === "function") window.toast("بسته با موفقیت به حسابت اضافه شد!");
-    } catch (error) { if (typeof window.toast === "function") window.toast(error.message); }
+      if (typeof toast === "function") toast("بسته با موفقیت به حسابت اضافه شد!");
+    } catch (error) { if (typeof toast === "function") toast(error.message); }
   };
   window.openBeytoGoldenTicket = async function (id) {
     ensureGoldenScreen();
@@ -94,17 +94,17 @@
       await userRequest({ action: "activate-golden-ticket", delivery_id: goldenDeliveryId });
       btn.textContent = "بلیط طلایی فعال شد ✓";
       await window.loadStoreDeliveries();
-      if (typeof window.toast === "function") window.toast("بلیط طلایی فعال شد.");
+      if (typeof toast === "function") toast("بلیط طلایی فعال شد.");
       setTimeout(window.closeBeytoGoldenTicket, 1000);
     } catch (error) {
       btn.disabled = false; btn.textContent = "تلاش دوباره";
-      if (typeof window.toast === "function") window.toast(error.message);
+      if (typeof toast === "function") toast(error.message);
     }
   };
   window.adminAssignStoreDelivery = async function () {
-    if (!window.selectedAdminUser) { window.toast("ابتدا یک بازیکن را انتخاب کن."); return; }
+    if (!selectedAdminUser) { toast("ابتدا یک بازیکن را انتخاب کن."); return; }
     const payload = {
-      action: "store-delivery-create", password: window.adminPasswordSession, user_id: window.selectedAdminUser,
+      action: "store-delivery-create", password: adminPasswordSession, user_id: selectedAdminUser,
       item_type: document.getElementById("deliveryType").value,
       title: document.getElementById("deliveryTitle").value.trim(),
       description: document.getElementById("deliveryDescription").value.trim(),
@@ -115,18 +115,18 @@
     const status = document.getElementById("adminDeliveryStatus");
     status.textContent = "در حال ثبت بسته…";
     try {
-      const data = await window.api(window.ADMIN_API, payload, window.SUPABASE_KEY);
+      const data = await api(ADMIN_API, payload, SUPABASE_KEY);
       status.className = "notice success"; status.textContent = "بسته با موفقیت ارسال شد.";
       await window.adminLoadStoreDeliveries();
-      window.toast("بسته برای بازیکن ارسال شد.");
+      toast("بسته برای بازیکن ارسال شد.");
     } catch (error) { status.className = "notice error"; status.textContent = error.message || "ارسال بسته انجام نشد."; }
   };
   window.adminLoadStoreDeliveries = async function () {
-    if (!window.selectedAdminUser || !window.adminPasswordSession) return;
+    if (!selectedAdminUser || !adminPasswordSession) return;
     try {
-      const data = await window.api(window.ADMIN_API, { action: "store-delivery-list", password: window.adminPasswordSession, user_id: window.selectedAdminUser }, window.SUPABASE_KEY);
+      const data = await api(ADMIN_API, { action: "store-delivery-list", password: adminPasswordSession, user_id: selectedAdminUser }, SUPABASE_KEY);
       const root = document.getElementById("adminDeliveryRows");
-      root.innerHTML = (data.deliveries || []).map(x => '<div class="notice">' + window.esc(x.title) + " · " + (x.status === "pending" ? "در انتظار دریافت" : x.status === "activated" ? "فعال شده" : "دریافت شده") + "</div>").join("") || '<div class="empty">هنوز بسته‌ای برای این کاربر ثبت نشده.</div>';
+      root.innerHTML = (data.deliveries || []).map(x => '<div class="notice">' + esc(x.title) + " · " + (x.status === "pending" ? "در انتظار دریافت" : x.status === "activated" ? "فعال شده" : "دریافت شده") + "</div>").join("") || '<div class="empty">هنوز بسته‌ای برای این کاربر ثبت نشده.</div>';
     } catch (error) { const root = document.getElementById("adminDeliveryRows"); if (root) root.textContent = error.message; }
   };
 
