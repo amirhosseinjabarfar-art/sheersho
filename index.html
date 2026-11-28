@@ -4081,4 +4081,20 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
  };
 })();
 </script>
+<div id="beytoStoreIntro" aria-hidden="true" onclick="if(event.target===this)closeBeytoStoreIntro()">
+ <div class="by-store-intro-card" role="dialog" aria-modal="true" aria-label="فروشگاه بیتو">
+  <div class="by-store-orbit"></div><button class="by-store-close" type="button" onclick="closeBeytoStoreIntro()" aria-label="بستن">×</button>
+  <div class="by-store-mark">ب</div><span class="pill">BEYTO • OFFICIAL STORE</span>
+  <h2>فروشگاه بیتو</h2><p>مسیر خریدت را انتخاب کن؛ بسته‌های ویژه از فروشگاه اینترنتی یا قاب‌های پروفایل با سکه داخل بازی.</p>
+  <div class="by-store-actions">
+   <button class="by-store-open" type="button" onclick="closeBeytoStoreIntro();window.location.href='https://amirhosseinjabarfar-art.github.io/beytooshop/'"><span>▣</span><b>فروشگاه اینترنتی</b><small>سکه، VIP و بلیط طلایی</small><em>←</em></button>
+   <button class="by-store-frame" type="button" onclick="closeBeytoStoreIntro();go('frames')"><span>✧</span><b>خرید قاب</b><small>خرید و فعال‌سازی با سکه</small><em>←</em></button>
+  </div>
+ </div>
+</div>
+<script id="beyto-store-intro-script">
+function openBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
+</script>
 </body></html>
