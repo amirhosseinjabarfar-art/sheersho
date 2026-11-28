@@ -11,45 +11,153 @@
     .store-delivery-card button{position:relative;width:100%;margin-top:10px;transition:transform .25s,filter .25s}
     .store-delivery-card button:hover{transform:translateY(-2px);filter:brightness(1.12)}
     .store-delivery-card.claiming{animation:storeGiftClaim .65s ease both;pointer-events:none}
+    .store-delivery-note{position:relative;margin-top:9px;padding:9px 11px;border-radius:12px;background:#ffffff08;color:#dbeafe;font-size:12px;line-height:1.9}
+    .beyto-vip-activation{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:#020617df;backdrop-filter:blur(16px);animation:vipOverlayIn .35s ease both}
+    .beyto-vip-activation-card{position:relative;width:min(510px,100%);max-height:90vh;overflow:auto;padding:26px;border:1px solid #fcd34d88;border-radius:26px;background:radial-gradient(circle at 50% 0%,#fcd34d25,transparent 45%),linear-gradient(145deg,#1d1930,#0b1423);box-shadow:0 0 70px #f59e0b30,0 24px 90px #0009;text-align:center;animation:vipCardIn .65s cubic-bezier(.2,.9,.25,1.2) both}
+    .beyto-vip-activation-emblem{width:76px;height:76px;margin:0 auto 14px;display:grid;place-items:center;border-radius:24px;border:1px solid #fcd34d99;background:linear-gradient(145deg,#fcd34d30,#f59e0b10);color:#fde68a;font-size:38px;box-shadow:0 0 35px #f59e0b40;animation:vipEmblemPulse 1.6s ease-in-out infinite}
+    .beyto-vip-activation-card h2{margin:8px 0;color:#fde68a;font-size:26px}
+    .beyto-vip-activation-card p{color:#d1d5db;font-size:13px;line-height:2}
+    .beyto-vip-feature-list{display:grid;gap:9px;margin:18px 0;text-align:right}
+    .beyto-vip-feature{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid #fcd34d30;border-radius:13px;background:#fcd34d0b;color:#f8fafc;font-size:13px;line-height:1.9;animation:vipFeatureIn .4s both}
+    .beyto-vip-feature b{color:#fde68a}
+    .beyto-vip-feature i{font-style:normal;color:#86efac;font-size:17px}
     @keyframes storeGiftIn{from{opacity:0;transform:translateY(24px) scale(.96);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
     @keyframes storeGiftClaim{0%{transform:scale(1);opacity:1}45%{transform:scale(1.035);box-shadow:0 0 45px #22d3ee55}100%{transform:translateY(-12px) scale(.94);opacity:.25}}
-    @media(prefers-reduced-motion:reduce){.store-delivery-card,.store-delivery-card.claiming{animation:none!important}}
+    @keyframes vipOverlayIn{from{opacity:0}to{opacity:1}}
+    @keyframes vipCardIn{from{opacity:0;transform:translateY(35px) scale(.88)}to{opacity:1;transform:none}}
+    @keyframes vipEmblemPulse{50%{transform:translateY(-4px) rotate(4deg);filter:brightness(1.25)}}
+    @keyframes vipFeatureIn{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.store-delivery-card,.store-delivery-card.claiming,.beyto-vip-activation,.beyto-vip-activation-card,.beyto-vip-activation-emblem,.beyto-vip-feature{animation:none!important}}
   `;
   document.head.appendChild(css);
+
   async function userRequest(payload) {
     if (!accessToken) throw new Error("برای دریافت هدیه وارد حساب بیتو شو.");
-    const response = await fetch(deliveryEndpoint, {method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY,Authorization:"Bearer "+accessToken},body:JSON.stringify(payload)});
+    const response = await fetch(deliveryEndpoint, {
+      method: "POST",
+      headers: {"Content-Type":"application/json", apikey:SUPABASE_KEY, Authorization:"Bearer "+accessToken},
+      body: JSON.stringify(payload)
+    });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || !data.success) throw new Error(data.error || "دریافت هدیه انجام نشد.");
     return data;
   }
-  window.loadStoreDeliveries = async function () {
-    const root=document.getElementById("storeDeliveryList"); if(!root||!sessionUser)return;
-    root.innerHTML='<div class="empty">در حال دریافت هدیه‌ها…</div>';
+
+  function playVipActivationSound() {
     try {
-      const data=await userRequest({action:"list"});
-      const rows=(data.deliveries||[]).filter(x=>x.item_type==="coins"||x.item_type==="vip");
-      if(!rows.length){root.innerHTML='<div class="empty">هنوز هدیه‌ای برای حسابت ارسال نشده است.</div>';return;}
-      root.innerHTML=rows.map((item,index)=>{
-        const pending=item.status==="pending", status=pending?"هدیه آماده دریافت":"دریافت‌شده ✓";
-        const details=item.item_type==="coins"?Number(item.quantity||0).toLocaleString("fa-IR")+" سکه به موجودی حسابت اضافه می‌شود.":Number(item.duration_days||0).toLocaleString("fa-IR")+" روز اشتراک VIP به حسابت اضافه می‌شود.";
-        const action=pending?'<button class="btn" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">✦ دریافت هدیه</button>':'<button class="btn secondary" disabled>در حساب ثبت شد ✓</button>';
-        return '<article class="store-delivery-card" style="animation-delay:'+Math.min(index*75,450)+'ms"><span class="status">'+status+'</span><h4>✦ '+esc(item.title||"هدیه بیتو")+'</h4><p>'+esc(details)+'</p>'+action+'</article>';
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25,659.25,783.99,1046.5].forEach((frequency,index) => {
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(frequency, now + index * .13);
+        gain.gain.setValueAtTime(.0001, now + index * .13);
+        gain.gain.exponentialRampToValueAtTime(.12, now + index * .13 + .025);
+        gain.gain.exponentialRampToValueAtTime(.0001, now + index * .13 + .32);
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+        oscillator.start(now + index * .13);
+        oscillator.stop(now + index * .13 + .34);
+      });
+      setTimeout(() => ctx.close().catch(() => {}), 1100);
+    } catch (error) { console.warn("VIP activation sound:", error); }
+  }
+
+  function showVipActivation(days, endsAt) {
+    document.getElementById("beytoVipActivation")?.remove();
+    const overlay = document.createElement("div");
+    overlay.id = "beytoVipActivation";
+    overlay.className = "beyto-vip-activation";
+    const endText = endsAt ? new Date(endsAt).toLocaleDateString("fa-IR") : "فعال";
+    const features = [
+      "ساخت دورهمی VIP با ظرفیت تا ۱۰ تیم",
+      "انتخاب تا ۱۰۰ سؤال در دورهمی VIP",
+      "دسترسی به حالت چهارگزینه‌ای و مدل‌های ویژه دورهمی",
+      "فعال شدن حالت چهارگزینه‌ای در بازی اصلی",
+      "باز شدن بخش تورنمنت حذفی VIP"
+    ];
+    overlay.innerHTML = `
+      <section class="beyto-vip-activation-card" role="dialog" aria-modal="true" aria-labelledby="beytoVipActivationTitle">
+        <div class="beyto-vip-activation-emblem">♛</div>
+        <span class="pill">BEYTO VIP · ACTIVATED</span>
+        <h2 id="beytoVipActivationTitle">اشتراک VIP فعال شد!</h2>
+        <p>اشتراک ${Number(days||0).toLocaleString("fa-IR")} روزه با موفقیت به حساب تو اضافه شد.</p>
+        <p>اعتبار اشتراک تا <b style="color:#fde68a">${endText}</b></p>
+        <div class="beyto-vip-feature-list">
+          ${features.map((feature,index)=>'<div class="beyto-vip-feature" style="animation-delay:'+(index*90)+'ms"><i>✓</i><span>'+feature+'</span></div>').join("")}
+        </div>
+        <button class="btn" id="beytoVipActivationClose" style="width:100%">شروع تجربه VIP ✦</button>
+      </section>`;
+    document.body.appendChild(overlay);
+    const close = () => overlay.remove();
+    overlay.querySelector("#beytoVipActivationClose").addEventListener("click", close);
+    overlay.addEventListener("click", event => { if (event.target === overlay) close(); });
+    playVipActivationSound();
+  }
+
+  window.loadStoreDeliveries = async function () {
+    const root = document.getElementById("storeDeliveryList");
+    if (!root || !sessionUser) return;
+    root.innerHTML = '<div class="empty">در حال دریافت هدیه‌ها…</div>';
+    try {
+      const data = await userRequest({action:"list"});
+      const rows = (data.deliveries || []).filter(item => item.item_type === "coins" || item.item_type === "vip");
+      if (!rows.length) {
+        root.innerHTML = '<div class="empty">هنوز هدیه‌ای برای حسابت ارسال نشده است.</div>';
+        return;
+      }
+      root.innerHTML = rows.map((item,index) => {
+        const pending = item.status === "pending";
+        const isVip = item.item_type === "vip";
+        const status = pending ? "هدیه آماده دریافت" : (isVip ? "اشتراک ثبت و فعال شد ✓" : "سکه‌ها به حساب اضافه شد ✓");
+        const details = isVip
+          ? Number(item.duration_days||0).toLocaleString("fa-IR")+" روز اشتراک VIP به حسابت اضافه می‌شود."
+          : Number(item.quantity||0).toLocaleString("fa-IR")+" سکه به موجودی حسابت اضافه می‌شود.";
+        const description = item.description ? '<div class="store-delivery-note">'+esc(item.description)+'</div>' : "";
+        const action = pending
+          ? '<button class="btn" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">✦ دریافت و فعال‌سازی</button>'
+          : '<button class="btn secondary" disabled>دریافت شد ✓</button>';
+        return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*75,450)+'ms"><span class="status">'+status+'</span><h4>✦ '+esc(item.title||"هدیه بیتو")+'</h4><p>'+details+'</p>'+description+action+'</article>';
       }).join("");
-    } catch(error){root.innerHTML='<div class="notice error">'+esc(error.message)+'</div>';}
+    } catch (error) {
+      root.innerHTML = '<div class="notice error">'+esc(error.message)+'</div>';
+    }
   };
-  window.claimBeytoStoreDelivery=async function(id,button){
-    const card=button?.closest(".store-delivery-card");if(card){card.classList.add("claiming");button.disabled=true;button.textContent="در حال دریافت هدیه…";}
-    try{
-      await userRequest({action:"claim",delivery_id:id});
-      if(typeof refreshRemoteProfile==="function")await refreshRemoteProfile();
-      if(typeof refreshVip==="function")await refreshVip();
-      if(typeof renderProfile==="function")renderProfile();
-      if(typeof updateTournamentVip==="function")updateTournamentVip();
-      if(typeof toast==="function")toast("هدیه با موفقیت به حسابت اضافه شد!");
+
+  window.claimBeytoStoreDelivery = async function (id,button) {
+    const card = button?.closest(".store-delivery-card");
+    if (!id || button?.disabled) return;
+    if (card) card.classList.add("claiming");
+    if (button) { button.disabled = true; button.textContent = "در حال ثبت در حساب…"; }
+    try {
+      const result = await userRequest({action:"claim",delivery_id:id});
+      const delivery = result.delivery || {};
+      if (typeof refreshRemoteProfile === "function") await refreshRemoteProfile();
+      if (typeof refreshVip === "function") await refreshVip();
+      if (typeof renderProfile === "function") renderProfile();
+      if (typeof updateTournamentVip === "function") updateTournamentVip();
       await window.loadStoreDeliveries();
-    }catch(error){if(card)card.classList.remove("claiming");if(button){button.disabled=false;button.textContent="✦ دریافت هدیه";}if(typeof toast==="function")toast(error.message);}
+      if (delivery.item_type === "vip") {
+        showVipActivation(delivery.duration_days, vipInfo?.endsAt);
+      } else if (typeof toast === "function") {
+        toast(Number(delivery.quantity||0).toLocaleString("fa-IR")+" سکه واقعاً به موجودی حسابت اضافه شد!");
+      }
+    } catch (error) {
+      if (card) card.classList.remove("claiming");
+      if (button) { button.disabled = false; button.textContent = "✦ دریافت و فعال‌سازی"; }
+      if (typeof toast === "function") toast(error.message || "دریافت هدیه انجام نشد.");
+    }
   };
-  const oldGo=window.go;
-  if(typeof oldGo==="function")window.go=function(page){const result=oldGo.apply(this,arguments);if(page==="profile")setTimeout(window.loadStoreDeliveries,250);return result;};
+
+  const oldGo = window.go;
+  if (typeof oldGo === "function") {
+    window.go = function(page) {
+      const result = oldGo.apply(this,arguments);
+      if (page === "profile") setTimeout(window.loadStoreDeliveries,250);
+      return result;
+    };
+  }
 })();
