@@ -120,8 +120,8 @@
       const details=isVip
         ? Number(item.duration_days||0).toLocaleString("fa-IR")+" روز اشتراک VIP"
         : Number(item.quantity||0).toLocaleString("fa-IR")+" سکه";
-      const description=item.description?'<div class="store-delivery-note">'+esc(item.description)+'</div>':"";
-      return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*100,500)+'ms"><span class="status">'+(isVip?"خرید اشتراک VIP":"خرید سکه")+'</span><h4>✦ '+esc(item.title||"خرید از فروشگاه اینترنتی")+'</h4><p>'+details+' برای حساب تو ثبت شده است.</p>'+description+'<button class="btn" type="button" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">مشاهده خرید و فعال‌سازی ✦</button></article>';
+      const description="";
+      return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*100,500)+'ms"><span class="status">'+(isVip?"خرید اشتراک VIP":"خرید سکه")+'</span><h4>✦ '+((isVip?"اشتراک VIP":Number(item.quantity||0).toLocaleString("fa-IR")+" سکه"))+'</h4><p>'+details+' برای حساب تو ثبت شده است.</p>'+description+'<button class="btn" type="button" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">مشاهده خرید و فعال‌سازی ✦</button></article>';
     }).join("");
     overlay.querySelector("#beytoGiftWelcomeClose").addEventListener("click",closeGiftWelcome);
     overlay.addEventListener("click",event=>{if(event.target===overlay)closeGiftWelcome()});
