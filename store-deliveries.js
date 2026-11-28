@@ -172,7 +172,8 @@
   const oldSelect = window.selectAdminUser;
   if (typeof oldSelect === "function") window.selectAdminUser = function (id) {
     const result = oldSelect.apply(this, arguments);
-    setTimeout(window.adminLoadStoreDeliveries, 100);\n    setTimeout(window.adminLoadFrames, 100);
+    setTimeout(window.adminLoadStoreDeliveries, 100);
+    setTimeout(window.adminLoadFrames, 100);
     return result;
   };
 })();
