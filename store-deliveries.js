@@ -40,14 +40,14 @@
   document.head.appendChild(css);
 
   async function userRequest(payload) {
-    if (!accessToken) throw new Error("برای دریافت هدیه وارد حساب بیتو شو.");
+    if (!accessToken) throw new Error("برای مشاهده خریدها وارد حساب بیتو شو.");
     const response = await fetch(deliveryEndpoint, {
       method: "POST",
       headers: {"Content-Type":"application/json", apikey:SUPABASE_KEY, Authorization:"Bearer "+accessToken},
       body: JSON.stringify(payload)
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok || !data.success) throw new Error(data.error || "دریافت هدیه انجام نشد.");
+    if (!response.ok || !data.success) throw new Error(data.error || "ثبت خرید انجام نشد.");
     return data;
   }
 
@@ -112,7 +112,7 @@
     if(!rows.length)return;
     const overlay=document.createElement("div");
     overlay.id="beytoGiftWelcome";
-    overlay.innerHTML='<section class="beyto-gift-welcome-card" role="dialog" aria-modal="true" aria-labelledby="beytoGiftWelcomeTitle"><header class="beyto-gift-welcome-head"><div class="emblem">✦</div><span class="pill">BEYTO · GIFT CENTER</span><h2 id="beytoGiftWelcomeTitle">یک هدیه تازه برای تو!</h2><p>این هدیه‌ها مخصوص حساب تو ارسال شده‌اند. برای ثبت هر هدیه در حسابت، کارت مربوط به آن را انتخاب کن.</p></header><div class="beyto-gift-welcome-list" id="beytoGiftWelcomeList"></div><button type="button" class="beyto-gift-welcome-close" id="beytoGiftWelcomeClose">فعلاً بعداً</button></section>';
+    overlay.innerHTML='<section class="beyto-gift-welcome-card" role="dialog" aria-modal="true" aria-labelledby="beytoGiftWelcomeTitle"><header class="beyto-gift-welcome-head"><div class="emblem">✦</div><span class="pill">BEYTO · ONLINE STORE</span><h2 id="beytoGiftWelcomeTitle">خرید از فروشگاه اینترنتی</h2><p>خریدهای ثبت‌شده برای حساب تو در این بخش نمایش داده می‌شوند. برای فعال‌سازی هر مورد، کارت مربوط به آن را انتخاب کن.</p></header><div class="beyto-gift-welcome-list" id="beytoGiftWelcomeList"></div><button type="button" class="beyto-gift-welcome-close" id="beytoGiftWelcomeClose">فعلاً بعداً</button></section>';
     document.body.appendChild(overlay);
     const list=overlay.querySelector("#beytoGiftWelcomeList");
     list.innerHTML=rows.map((item,index)=>{
@@ -121,7 +121,7 @@
         ? Number(item.duration_days||0).toLocaleString("fa-IR")+" روز اشتراک VIP"
         : Number(item.quantity||0).toLocaleString("fa-IR")+" سکه";
       const description=item.description?'<div class="store-delivery-note">'+esc(item.description)+'</div>':"";
-      return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*100,500)+'ms"><span class="status">'+(isVip?"هدیه اشتراک ویژه":"هدیه سکه")+'</span><h4>✦ '+esc(item.title||"هدیه بیتو")+'</h4><p>'+details+' برای حساب تو آماده شده است.</p>'+description+'<button class="btn" type="button" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">دریافت هدیه و ورود به بیتو ✦</button></article>';
+      return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*100,500)+'ms"><span class="status">'+(isVip?"خرید اشتراک VIP":"خرید سکه")+'</span><h4>✦ '+esc(item.title||"خرید از فروشگاه اینترنتی")+'</h4><p>'+details+' برای حساب تو ثبت شده است.</p>'+description+'<button class="btn" type="button" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">مشاهده خرید و فعال‌سازی ✦</button></article>';
     }).join("");
     overlay.querySelector("#beytoGiftWelcomeClose").addEventListener("click",closeGiftWelcome);
     overlay.addEventListener("click",event=>{if(event.target===overlay)closeGiftWelcome()});
@@ -135,8 +135,8 @@
       renderGiftWelcome(pending);
       return pending;
     }catch(error){
-      console.warn("بارگذاری هدیه‌های بیتو:",error);
-      if(typeof toast==="function")toast(error.message||"دریافت هدیه‌ها انجام نشد.");
+      console.warn("بارگذاری خریدهای فروشگاه اینترنتی:",error);
+      if(typeof toast==="function")toast(error.message||"بارگذاری خریدها انجام نشد.");
       return [];
     }
   };
@@ -149,7 +149,7 @@
     if(!id||button?.disabled)return;
     const card=button?.closest(".store-delivery-card");
     if(card)card.classList.add("claiming");
-    if(button){button.disabled=true;button.textContent="در حال ثبت هدیه در حساب…";}
+    if(button){button.disabled=true;button.textContent="در حال فعال‌سازی خرید…";}
     try{
       const result=await userRequest({action:"claim",delivery_id:id});
       const delivery=result.delivery||{};
@@ -167,8 +167,8 @@
       }
     }catch(error){
       if(card)card.classList.remove("claiming");
-      if(button){button.disabled=false;button.textContent="دریافت هدیه و ورود به بیتو ✦";}
-      if(typeof toast==="function")toast(error.message||"دریافت هدیه انجام نشد.");
+      if(button){button.disabled=false;button.textContent="مشاهده خرید و فعال‌سازی ✦";}
+      if(typeof toast==="function")toast(error.message||"ثبت خرید انجام نشد.");
     }
   };
 
