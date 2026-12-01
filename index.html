@@ -4026,4 +4026,90 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro
 
 
 
+
+<!-- BEYTO INDEPENDENT STORE + UPDATES OVERLAYS V4 -->
+<style id="beyto-independent-overlays-v4">
+#beytoStoreChooserV4{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,7,18,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#beytoStoreChooserV4.is-visible{display:flex;animation:byV4Fade .22s ease both}
+#beytoStoreChooserV4 .byv4-card{position:relative;width:min(520px,100%);padding:34px 26px 26px;border:1px solid rgba(103,232,249,.35);border-radius:28px;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.18),transparent 55%),linear-gradient(145deg,#111b35,#090d1c 75%);box-shadow:0 28px 90px #000b,0 0 45px #22d3ee22;text-align:center;animation:byV4Pop .42s cubic-bezier(.18,.9,.25,1.2) both;overflow:hidden}
+#beytoStoreChooserV4 .byv4-card:before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(130deg,#67e8f9aa,#818cf866,#c4b5fd66,transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#beytoStoreChooserV4 .byv4-close{position:absolute;top:12px;left:13px;width:36px;height:36px;border:1px solid #ffffff22;border-radius:50%;background:#ffffff0d;color:white;font-size:23px;cursor:pointer}
+#beytoStoreChooserV4 .byv4-logo{width:66px;height:66px;margin:0 auto 13px;display:grid;place-items:center;border-radius:21px;background:linear-gradient(135deg,#0891b2,#6366f1);color:white;font:900 39px Estedad,sans-serif;box-shadow:0 0 32px #22d3ee55}
+#beytoStoreChooserV4 h2{margin:0 0 8px;color:#fff;font:900 clamp(25px,5vw,33px) Estedad,sans-serif}
+#beytoStoreChooserV4 p{margin:0 auto 22px;max-width:380px;color:#cbd5e1;font:600 13px/2 Estedad,sans-serif}
+#beytoStoreChooserV4 .byv4-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#beytoStoreChooserV4 .byv4-action{min-width:0;min-height:132px;padding:17px 12px;border:1px solid #ffffff20;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;text-decoration:none;color:#fff;background:linear-gradient(145deg,#ffffff12,#ffffff06);cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+#beytoStoreChooserV4 .byv4-action:hover{transform:translateY(-4px);border-color:#67e8f9aa;box-shadow:0 12px 30px #0891b233}
+#beytoStoreChooserV4 .byv4-action .byv4-icon{font-size:27px;color:#67e8f9}
+#beytoStoreChooserV4 .byv4-action b{font:900 15px Estedad,sans-serif}
+#beytoStoreChooserV4 .byv4-action small{color:#cbd5e1;font:600 10px/1.8 Estedad,sans-serif}
+#beytoStoreChooserV4 .byv4-online{background:linear-gradient(145deg,#4338ca55,#0891b233);border-color:#818cf866}
+#beytoUpdatesModal.beyto-updates-modal{z-index:2147482000!important}
+#beytoUpdatesModal.beyto-updates-modal.is-open{display:flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@keyframes byV4Fade{from{opacity:0}to{opacity:1}}
+@keyframes byV4Pop{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:480px){#beytoStoreChooserV4 .byv4-card{padding:30px 15px 18px}#beytoStoreChooserV4 .byv4-actions{grid-template-columns:1fr}#beytoStoreChooserV4 .byv4-action{min-height:90px}}
+@media(prefers-reduced-motion:reduce){#beytoStoreChooserV4.is-visible,#beytoStoreChooserV4 .byv4-card{animation:none!important}#beytoStoreChooserV4 .byv4-action{transition:none!important}}
+</style>
+<div id="beytoStoreChooserV4" aria-hidden="true">
+ <div class="byv4-card" role="dialog" aria-modal="true" aria-labelledby="byv4StoreTitle">
+  <button class="byv4-close" type="button" aria-label="بستن" onclick="closeBeytoStoreChooserV4()">×</button>
+  <div class="byv4-logo">ب</div>
+  <h2 id="byv4StoreTitle">فروشگاه بیتو</h2>
+  <p>برای ادامه، مسیر خریدت را انتخاب کن</p>
+  <div class="byv4-actions">
+   <button class="byv4-action" type="button" onclick="closeBeytoStoreChooserV4();go('frames')"><span class="byv4-icon">✧</span><b>خرید قاب با سکه</b><small>خرید و فعال‌سازی قاب در بازی</small></button>
+   <a class="byv4-action byv4-online" href="https://amirhosseinjabarfar-art.github.io/beytooshop/" target="_blank" rel="noopener noreferrer"><span class="byv4-icon">▣</span><b>فروشگاه اینترنتی</b><small>خرید سکه و اشتراک VIP</small></a>
+  </div>
+ </div>
+</div>
+<script id="beyto-independent-overlays-v4">
+(function(){
+ const store=document.getElementById('beytoStoreChooserV4');
+ const updates=document.getElementById('beytoUpdatesModal');
+ const adminOpen=()=>{const a=document.getElementById('adminDashboard');return !!(a&&a.classList.contains('show'))};
+ window.openBeytoStoreChooserV4=function(){
+  if(!store||adminOpen())return;
+  if(typeof window.closeBeytoUpdates==='function')window.closeBeytoUpdates();
+  store.classList.add('is-visible');store.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+ };
+ window.closeBeytoStoreChooserV4=function(){
+  if(!store)return;
+  store.classList.remove('is-visible');store.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+ };
+ window.openBeytoStoreIntro=window.openBeytoStoreChooserV4;
+ window.closeBeytoStoreIntro=window.closeBeytoStoreChooserV4;
+ if(typeof window.go==='function'){
+  const originalGo=window.go;
+  window.go=function(name){
+   if(name==='store'){window.openBeytoStoreChooserV4();return;}
+   return originalGo.apply(this,arguments);
+  };
+ }
+ window.openBeytoUpdates=function(){
+  if(!updates||adminOpen())return;
+  window.closeBeytoStoreChooserV4();
+  updates.classList.add('is-open');updates.setAttribute('aria-hidden','false');
+  document.body.classList.add('beyto-updates-open');
+ };
+ window.closeBeytoUpdates=function(){
+  if(!updates)return;
+  updates.classList.remove('is-open');updates.setAttribute('aria-hidden','true');
+  document.body.classList.remove('beyto-updates-open');
+  document.body.style.overflow='';
+ };
+ if(store)store.addEventListener('click',e=>{if(e.target===store)window.closeBeytoStoreChooserV4()});
+ if(updates)updates.addEventListener('click',e=>{if(e.target===updates)window.closeBeytoUpdates()});
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){window.closeBeytoStoreChooserV4();if(updates&&updates.classList.contains('is-open'))window.closeBeytoUpdates()}
+ });
+ document.addEventListener('click',e=>{
+  const button=e.target.closest&&e.target.closest('.beyto-updates-launch');
+  if(button){e.preventDefault();e.stopImmediatePropagation();window.openBeytoUpdates()}
+ },true);
+})();
+</script>
+
 </body></html>
