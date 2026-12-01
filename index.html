@@ -474,6 +474,7 @@ html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;bac
 .beyto-season-btn{border:0;border-radius:15px;padding:13px 20px;font:20px Estedad;color:#fff;background:linear-gradient(100deg,#7c3aed,#db2777,#0891b2);box-shadow:0 0 22px #a78bfa66;cursor:pointer;transition:transform .2s,filter .2s}
 .beyto-season-btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
 @keyframes seasonFade{from{opacity:0}to{opacity:1}}@keyframes seasonRise{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes seasonSparkle{50%{opacity:.45;letter-spacing:12px}}@keyframes seasonFloat{50%{transform:translateY(-6px) rotate(-5deg)}}@keyframes rewardGlow{50%{box-shadow:0 0 38px #facc1555}}
+#beytoStoreIntro .by-store-open{text-decoration:none;cursor:pointer}#beytoStoreIntro .by-store-open:focus-visible{outline:3px solid #f4d39b;outline-offset:4px}
 </style>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Estedad&display=swap');
@@ -4004,7 +4005,7 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   <div class="by-store-mark">ب</div><span class="pill">BEYTO • OFFICIAL STORE</span>
   <h2>فروشگاه بیتو</h2><p>مسیر خریدت را انتخاب کن؛ بسته‌های ویژه از فروشگاه اینترنتی یا قاب‌های پروفایل با سکه داخل بازی.</p>
   <div class="by-store-actions">
-   <button class="by-store-open" type="button" onclick="closeBeytoStoreIntro();window.location.href='https://amirhosseinjabarfar-art.github.io/beytooshop/'"><span>▣</span><b>فروشگاه اینترنتی</b><small>سکه و اشتراک VIP</small><em>←</em></button>
+   <a class="by-store-open" href="https://amirhosseinjabarfar-art.github.io/beytooshop/" target="_blank" rel="noopener noreferrer"><span>▣</span><b>فروشگاه اینترنتی</b><small>سکه و اشتراک VIP</small><em>←</em></a>
    <button class="by-store-frame" type="button" onclick="closeBeytoStoreIntro();go('frames')"><span>✧</span><b>خرید قاب</b><small>خرید و فعال‌سازی با سکه</small><em>←</em></button>
   </div>
  </div>
