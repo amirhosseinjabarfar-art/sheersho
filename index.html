@@ -2951,8 +2951,12 @@ select.beyto-native-select option{color:#f8fafc!important;background:#15152d!imp
     let seen=false;
     try{seen=localStorage.getItem(key)==='1'}catch(e){}
     if(seen)return;
-    try{localStorage.setItem(key,'1')}catch(e){}
-    setTimeout(function(){window.openBeytoUpdates()},850);
+    setTimeout(function(){
+      const store=document.getElementById('beytoStoreIntro');
+      if(document.body.classList.contains('admin-dashboard-open')||store?.classList.contains('show'))return;
+      try{localStorage.setItem(key,'1')}catch(e){}
+      window.openBeytoUpdates();
+    },850);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showFirstVisit,{once:true});
   else showFirstVisit();
@@ -4005,24 +4009,27 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   <div class="by-store-mark">ب</div><span class="pill">BEYTO • OFFICIAL STORE</span>
   <h2>فروشگاه بیتو</h2><p>مسیر خریدت را انتخاب کن؛ بسته‌های ویژه از فروشگاه اینترنتی یا قاب‌های پروفایل با سکه داخل بازی.</p>
   <div class="by-store-actions">
-   <a class="by-store-open" href="https://amirhosseinjabarfar-art.github.io/beytooshop/" target="_blank" rel="noopener noreferrer"><span>▣</span><b>فروشگاه اینترنتی</b><small>سکه و اشتراک VIP</small><em>←</em></a>
-   <button class="by-store-frame" type="button" onclick="closeBeytoStoreIntro();go('frames')"><span>✧</span><b>خرید قاب</b><small>خرید و فعال‌سازی با سکه</small><em>←</em></button>
+   <button class="by-store-frame" type="button" onclick="closeBeytoStoreIntro();go('frames')"><span>✧</span><b>خرید قاب با سکه</b><small>خرید و فعال‌سازی داخل بیتو</small><em>←</em></button>
+   <a class="by-store-open" href="https://amirhosseinjabarfar-art.github.io/beytooshop/" target="_blank" rel="noopener noreferrer"><span>▣</span><b>فروشگاه اینترنتی</b><small>خرید سکه و اشتراک VIP</small><em>←</em></a>
   </div>
  </div>
 </div>
 <script id="beyto-store-intro-script">
-function openBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function openBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m||document.body.classList.contains('admin-dashboard-open'))return;if(typeof window.closeBeytoUpdates==='function')window.closeBeytoUpdates();m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
 </script>
 
 
 
-/* Hide public navigation and update/store overlays while the admin dashboard is open */
+<style id="beyto-admin-layer-guard">
+/* Keep public store and updates out of the admin workspace */
 body.admin-dashboard-open .topbar,
 body.admin-dashboard-open .beyto-updates-launch-wrap,
 body.admin-dashboard-open .beyto-updates-launch,
 body.admin-dashboard-open #beytoUpdatesModal,
 body.admin-dashboard-open #beytoStoreIntro{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body.admin-dashboard-open #adminDashboard{z-index:1000010!important}
+#beytoStoreIntro{z-index:1000006}
+</style>
 </body></html>
