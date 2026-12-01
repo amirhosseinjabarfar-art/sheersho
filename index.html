@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090615">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f1e7">
 <link rel="icon" type="image/svg+xml" href="./beyto-icon.svg?v=1">
 <link rel="apple-touch-icon" href="./beyto-icon.svg?v=1">
 <link rel="manifest" href="./manifest.json">
@@ -2921,6 +2921,7 @@ select.beyto-native-select option{color:#f8fafc!important;background:#15152d!imp
       <li class="beyto-updates-item"><span class="beyto-updates-icon">◈</span><div><h3>اینتروی تازهٔ استودیو لایت</h3><p>ورود سینمایی سریع‌تر با حرکت نوشته از سمت راست و افکت صوتی کوتاه.</p></div></li>
       <li class="beyto-updates-item"><span class="beyto-updates-icon">◉</span><div><h3>کیف پول خرید و شارژ از روبیکا</h3><p>کیف پول مخصوص فروشگاه به حساب بیتو متصل است؛ برای درخواست شارژ از طریق روبیکا با پشتیبانی در ارتباط باش.</p></div></li>
       <li class="beyto-updates-item"><span class="beyto-updates-icon">آ</span><div><h3>تایپوگرافی تازه و تجربه خلوت‌تر</h3><p>فونت استعداد با نوشته‌های خواناتر و برجسته‌تر؛ بخش ارسال کارت شعر به دوستان نیز از دوئل حذف شده است.</p></div></li>
+      <li class="beyto-updates-item"><span class="beyto-updates-icon">✳</span><div><h3>تم گرافیکی تازهٔ بیتو</h3><p>ظاهر بازی با هویت تازهٔ فروشگاه هماهنگ شد: زمینهٔ کرم شبکه‌ای، آبی پررنگ، نارنجی و سبز لیمویی؛ با فونت استعداد و چیدمان واکنش‌گرا برای صفحه‌های مختلف.</p></div></li>
     </ul>
     <div class="beyto-updates-footer"><button type="button" class="beyto-updates-done" onclick="closeBeytoUpdates()">دیدن نسخه 2.0</button></div>
   </div>
@@ -4015,4 +4016,99 @@ function openBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro'
 function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
 </script>
+
+<style id="beyto-arcade-theme-2026-v1">
+:root{
+ --bg:#f6f1e7;--panel:#fffdf8;--line:#d9dfeb;--purple:#2457d6;--pink:#ff7a36;
+ --cyan:#b8d832;--gold:#edaa27;--text:#17233c;--muted:#66738a;--green:#76a92b;
+ --by-blue:#2457d6;--by-orange:#ff7a36;--by-lime:#b8d832;--by-ink:#17233c;--by-paper:#f6f1e7;
+ color-scheme:light;
+}
+html,body{background:var(--by-paper)!important;color:var(--by-ink)!important}
+body{background-image:linear-gradient(#2457d60a 1px,transparent 1px),linear-gradient(90deg,#2457d60a 1px,transparent 1px)!important;background-size:28px 28px!important}
+body:before{z-index:-4!important;background:radial-gradient(ellipse at 10% 5%,#2457d61c,transparent 38%),radial-gradient(ellipse at 92% 18%,#ff7a3620,transparent 34%),radial-gradient(ellipse at 55% 100%,#b8d8321c,transparent 42%)!important}
+.aurora{opacity:.08!important;filter:blur(115px)!important}
+#particles{opacity:.12!important}
+.topbar,header.topbar,.beyto-topbar,.site-header{background:#f8f4ebed!important;border-bottom:1px solid #dce1eb!important;box-shadow:0 8px 30px #17233c0b!important}
+.nav{color:var(--by-ink)!important}
+.brand,.nav-home-brand,.nav-home-brand .brand{color:var(--by-ink)!important}
+.brand-symbol,.brand-mark,.beyto-clean-mark{background:linear-gradient(135deg,var(--by-blue),var(--by-orange) 68%,var(--by-lime))!important;color:white!important;box-shadow:0 12px 28px #2457d62b!important}
+.navlinks button,.ghost,.navlinks button:hover,.navlinks button.active{color:var(--by-ink)!important}
+.navlinks button:hover,.navlinks button.active{background:#2457d610!important;border-color:#2457d638!important}
+.btn,.beyto-clean-start,.nav-auth-cta.register,.beyto-updates-done{background:linear-gradient(105deg,var(--by-blue),#3479ed 54%,var(--by-orange))!important;color:#fff!important;border:1px solid #2457d62b!important;box-shadow:0 9px 24px #2457d62b!important}
+.btn.secondary,.btn.cyan,.btn.danger{background:linear-gradient(135deg,#fff,#edf1f8)!important;color:var(--by-ink)!important;border:1px solid #d7dfed!important;box-shadow:0 5px 16px #17233c0c!important}
+button:not(:disabled){-webkit-tap-highlight-color:transparent}
+.page{color:var(--by-ink)!important}
+.page h1,.page h2,.page h3,.page h4,.section-head h2,.page-title{color:var(--by-ink)!important}
+.page p,.page small,.page .muted,.muted{color:var(--muted)}
+.glass,.feature,.content,.stat,.price-card,.mode-card,.match,.round,.frame-card,.vip-banner,.notice,
+.support-sidebar,.support-panel,.support-ticket,.beyto-support-launch{
+ background:rgba(255,253,248,.94)!important;color:var(--by-ink)!important;border-color:#dbe1ec!important;
+ box-shadow:0 14px 36px #17233c0b,inset 0 1px #fff!important;backdrop-filter:blur(16px)!important;
+}
+.feature:hover,.price-card:hover,.frame-card:hover{border-color:#2457d67a!important;box-shadow:0 18px 38px #2457d61a!important}
+.feature-icon,.mode-icon,.support-brand-mark{background:linear-gradient(135deg,#2457d61a,#ff7a361c)!important;border-color:#2457d62c!important;color:var(--by-blue)!important}
+.field input,.field select,.field textarea,.page input,.page select,.page textarea{
+ background:#fffefa!important;color:var(--by-ink)!important;border:1px solid #cfd8e8!important;box-shadow:inset 0 1px 3px #17233c08!important
+}
+.field input:focus,.field select:focus,.field textarea:focus,.page input:focus,.page select:focus,.page textarea:focus{border-color:var(--by-blue)!important;box-shadow:0 0 0 3px #2457d61a!important}
+.field label{color:#34425b!important}
+.pill,.tag{background:#fff8e9!important;color:#91501e!important;border-color:#f1d4a9!important}
+.notice{background:#f4f7fc!important;color:#33415a!important}
+.notice.success{background:#f1f8e7!important;color:#42651b!important;border-color:#b8d88b!important}
+.notice.error{background:#fff1e9!important;color:#a3441b!important;border-color:#ffc39f!important}
+.stats .stat b,.price,.poem-line{color:var(--by-blue)!important}
+.progress{background:#e5e9f1!important}.progress span{background:linear-gradient(90deg,var(--by-blue),var(--by-orange),var(--by-lime))!important}
+.answer{background:#fffefa!important;color:var(--by-ink)!important;border-color:#d8dfeb!important}
+.answer:hover:not(:disabled){background:#eef3ff!important;border-color:var(--by-blue)!important}
+.answer.correct{background:#f0f8e6!important;border-color:#86b53b!important;color:#41651c!important}
+.answer.wrong{background:#fff0e8!important;border-color:#ff9b69!important;color:#a3441b!important}
+.toast{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 18px 55px #17233c24!important}
+.modal-backdrop{background:#17233c8c!important}
+.modal,.dashboard,.dash-inner{background:#fffaf0!important;color:var(--by-ink)!important}
+.modal{border:1px solid #dbe1ec!important;box-shadow:0 25px 80px #17233c30!important}
+.modal h2,.dashboard h1,.dashboard h2,.dashboard h3{color:var(--by-ink)!important}
+.close,.admin-fab{background:#fff!important;color:var(--by-blue)!important;border:1px solid #d7dfed!important;box-shadow:0 8px 20px #17233c13!important}
+.footer{border-color:#d9dfeb!important;color:var(--muted)!important}
+.arena-topline{color:#5b6680!important}
+.arena-live-dot{background:var(--by-lime)!important;box-shadow:0 0 0 5px #b8d83227!important}
+.arena-kicker,.arena-section-heading small{color:var(--by-blue)!important}
+.arena-copy h1,.arena-copy h1 span{color:var(--by-ink)!important}
+.arena-copy h1 span{background:linear-gradient(100deg,var(--by-blue),var(--by-orange),#8eae25)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.arena-art .arena-emblem{background:linear-gradient(145deg,#2457d6,#ff7a36 70%,#b8d832)!important;color:#fff!important;box-shadow:0 22px 50px #2457d62e!important}
+.arena-ring{border-color:#2457d632!important;box-shadow:0 0 35px #2457d610!important}
+.arena-float{background:#fffdf8!important;color:var(--by-ink)!important;border-color:#dce2ed!important;box-shadow:0 12px 30px #17233c14!important}
+.arena-card{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 12px 28px #17233c0c!important}
+.arena-card i{color:var(--by-blue)!important}
+.arena-card:nth-child(2n) i{color:var(--by-orange)!important}
+.arena-card:hover{transform:translateY(-5px)!important;border-color:#2457d67a!important;box-shadow:0 18px 35px #2457d61c!important}
+.arena-shortcuts button{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important}
+.beyto-updates-launch{background:#fff4df!important;color:#9b531e!important;border-color:#f2c58f!important;box-shadow:0 6px 16px #ff7a3617!important}
+.beyto-updates-modal{background:#17233c88!important}
+.beyto-updates-card{background:#fffaf0!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 28px 85px #17233c38!important}
+.beyto-updates-title,.beyto-updates-card h3{color:var(--by-ink)!important}
+.beyto-updates-intro,.beyto-updates-card p{color:#66738a!important}
+.beyto-updates-item{background:#fff!important;border-color:#e0e5ed!important}
+.beyto-updates-icon{background:#edf2ff!important;color:var(--by-blue)!important}
+.beyto-updates-close{background:#fff!important;color:var(--by-ink)!important;border-color:#d9dfeb!important}
+.beyto-updates-kicker{color:#bd5d25!important}
+.beyto-updates-footer{border-color:#e0e5ed!important}
+.table-wrap{border-color:#d9dfeb!important;background:#fff!important}
+table{color:var(--by-ink)!important}th{background:#edf2fb!important;color:#263957!important}td{color:#34425b!important;border-color:#e6eaf1!important}
+.frame-card.equipped{border-color:#2457d6!important}.frame-card.owned{border-color:#91b94b!important}
+.beyto-store-intro,.by-store-intro-card{color:var(--by-ink)}
+#beytoStoreIntro .by-store-intro-card{background:#fffaf0!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important}
+#beytoStoreIntro .by-store-open{background:linear-gradient(120deg,var(--by-blue),#3479ed)!important;color:#fff!important}
+#beytoStoreIntro .by-store-frame{background:linear-gradient(120deg,var(--by-orange),#f5a13e)!important;color:#fff!important}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 22px)!important}
+ .navlinks{scrollbar-width:none}
+ .arena-hero{gap:16px!important}
+ .arena-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .page .content{padding:16px!important}
+ .modal-backdrop{padding:10px!important}
+}
+@media(max-width:420px){.arena-cards{grid-template-columns:1fr!important}.arena-card{min-height:145px}}
+@media(prefers-reduced-motion:reduce){.arena-card,.feature,.btn,.page *{scroll-behavior:auto!important}}
+</style>
 </body></html>
