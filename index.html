@@ -985,26 +985,6 @@ input,textarea,select,button{font-weight:800!important}
 <section class="page" id="page-start" data-page="start"><div class="start-page-heading"><span>✦ بیتو ✦</span><h1>انتخاب روش بازی</h1><p>یکی از مسیرهای زیر را انتخاب کن و بازی را شروع کن.</p></div><div id="startGameChoices" class="start-game-choices glass hidden"><h2>روش بازی را انتخاب کن</h2><div class="start-choice-grid"><button class="start-choice road-choice" onclick="go('road')"><span>✎</span><b>جاده شعر</b><small>ماجراجویی مرحله ای و عبور از جاده ها</small></button><button class="start-choice solo-choice" onclick="go('solo')"><span>§</span><b>بازی عادی</b><small>جای خالی شعرها را حدس بزن</small></button></div></div></section>
 <section class="page" id="page-solo" data-page="solo"><div class="page-head"><span class="pill">§ رایگان · تک نفره</span><h1 class="page-title">بازی اصلی</h1><p class="muted">همه سؤال ها از نوع جای خالی شعر هستند.</p></div><div class="glass content" id="soloSetup"><div class="columns"><div class="field"><label>موضوع شعر</label><select id="soloCategory"><option value="all">همه موضوع ها</option><option value="classic">شعر کلاسیک</option><option value="modern">شعر معاصر</option><option value="proverb">بیت ها و پندها</option></select></div><div class="field"><label>▣ مدل سؤال</label><select id="soloMode"><option value="blank">جای خالی شعر · رایگان</option><option value="multiple">چهارگزینه ای شعر · VIP</option></select><p class="muted">حالت چهارگزینه ای فقط با اشتراک VIP فعال می شود و مخصوص بازی عادی است.</p></div><div class="field"><label>تعداد سؤال</label><select id="soloCount"><option value="5">۵ سؤال</option><option value="10">۱۰ سؤال</option><option value="15">۱۵ سؤال</option></select></div><div class="field timer-choice"><label for="soloTime">زمان پاسخ گویی هر سؤال</label><select id="soloTime"><option value="15">۱۵ ثانیه</option><option value="20" selected>۲۰ ثانیه</option><option value="25">۲۵ ثانیه</option><option value="30">۳۰ ثانیه</option></select></div></div><div class="notice">سؤال ها با جای خالی نمایش داده می شوند و پاسخ با فهرست پاسخ های پذیرفته شده بررسی می شود. بانک فعلی هنوز به ۳۵۰۰ سؤال یکتا نرسیده است؛ تعداد سؤال های قابل بازی به محتوای واقعی بانک وابسته است.</div><button class="btn" onclick="startSolo()">شروع بازی ✦</button></div><div class="glass content hidden" id="soloPlay"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span id="soloCounter" class="pill"></span><span class="pill">امتیاز: <b id="soloScore">۰</b></span></div><div class="progress"><span id="soloProgress"></span></div><div class="question-timer" id="soloTimer"><div class="timer-orb"><span id="soloTimerNum">۲۰</span></div><div class="timer-track"><div class="timer-label">◷ زمان پاسخ گویی</div><div class="timer-sub">قبل از پایان زمان، جای خالی را کامل کن!</div><div class="timer-trackbar"><span id="soloTimerBar"></span></div></div></div><div id="soloQuestion"></div><div id="soloChoiceButtons" class="game-mode-grid hidden" style="margin:16px 0"></div><div class="field" id="soloAnswerField"><label for="soloAnswer">پاسخ جای خالی</label><input id="soloAnswer" autocomplete="off" placeholder="کلمه یا عبارت را بنویس"></div><button class="btn" id="soloSubmit" onclick="checkSolo()">بررسی پاسخ</button><p id="soloFeedback" class="muted"></p></div><div class="glass content hidden" id="soloResult"></div></section>
 <section class="page" id="page-duel" data-page="duel"><div class="page-head"><span class="pill">⚔ رقابت آنلاین · سه سؤال</span><h1 class="page-title">دوئل شاعران</h1><p class="muted">دو شاعر، سه سؤال، یک برنده. درخواست دوستی و دعوت بازی فقط با حساب واردشده کار می کند.</p></div><div class="duel-hero glass content"><div class="duel-orbit">⚔</div><div><span class="pill">LIVE POETRY DUEL</span><h2>آماده ای رقیبت را شکست بدهی؟</h2><p class="muted">اول درخواست دوستی بفرست. بعد از پذیرفته شدن، از فهرست دوستان دعوت دوئل بفرست.</p></div></div><div class="columns"><div class="glass content"><h2>+ درخواست دوستی</h2><div class="field"><label for="duelFriendUsername">نام کاربری دقیق دوست</label><input id="duelFriendUsername" maxlength="24" placeholder="username" autocomplete="off"></div><button class="btn" onclick="duelSendFriendRequest()">ارسال درخواست دوستی</button><div id="duelFriendStatus" class="notice">برای شروع، نام کاربری دوستت را وارد کن.</div><h3>✉ درخواست های دریافتی</h3><div id="duelRequests" class="empty">در حال دریافت…</div><h3 style="margin-top:22px">◆ درخواست های ارسالی</h3><div id="duelSentRequests" class="empty">در حال دریافت…</div></div><div class="glass content"><h2>♧ دوستان دوئل</h2><p class="muted">فقط دوستی که درخواستش پذیرفته شده باشد در این فهرست دیده می شود.</p><div id="duelFriendsList" class="empty">در حال دریافت…</div><h3 style="margin-top:22px">♪ دعوت های بازی</h3><div id="duelIncomingInvites" class="empty">در حال دریافت…</div><div id="duelOutgoingInvites" class="empty">دعوت ارسالی وجود ندارد.</div>
-<div class="duel-poem-gifts glass">
- <div class="gift-panel-head"><span class="gift-spark">✦</span><div><h3>◇ هدیهٔ ویژه برای دوستت</h3><p>آیدی دقیق یکی از دوستان تأییدشده ات را وارد کن؛ کارت فقط برای همان دوست فرستاده می شود.</p></div><span class="gift-price">● ۵۰</span></div>
- <div class="gift-showcase"><div class="gift-card-visual" id="poemGiftVisual"><span class="gift-card-ribbon">POETRY GIFT</span><span class="gift-card-icon">◆</span><strong id="poemGiftVisualTitle">توانا بود هر که دانا بود</strong><span class="gift-card-subtitle">یک بیت، یک هدیه، یک لبخند</span><span class="gift-card-shine"></span></div></div>
- <div class="gift-choice-row" role="group" aria-label="انتخاب کارت شعر">
-  <button type="button" class="gift-choice active" data-poem-key="tavana" onclick="selectPoemGiftCard('tavana')">§ توانا بود هر که دانا بود</button>
-  <button type="button" class="gift-choice" data-poem-key="khoda" onclick="selectPoemGiftCard('khoda')">✦ به نام خداوند جان و خرد</button>
- </div>
- <input id="poemGiftChoice" type="hidden" value="tavana">
- <div class="field"><label for="poemGiftFriendId">آیدی دوست (نام کاربری یا شناسه)</label><input id="poemGiftFriendId" maxlength="80" autocomplete="off" placeholder="مثلاً username یا آیدی دقیق" oninput="clearPoemGiftTarget()"></div>
- <div id="poemGiftTarget" class="gift-target-notice">⌕ ابتدا آیدی دوستت را وارد کن؛ فقط دوستان تأییدشده قابل انتخاب اند.</div>
- <div id="poemGiftBalance" class="notice">موجودی سکه: —</div>
- <button class="btn gift-send-btn" id="sendPoemGiftBtn" onclick="sendPoemCardGift()">◇ ارسال کارت به همین دوست · ۵۰ سکه</button>
- <p id="poemGiftStatus" class="muted" aria-live="polite"></p>
-</div>
-<div class="glass content gift-collection">
- <div class="section-head"><div><h3>◇ کارت های هدیهٔ دریافتی</h3><p class="muted">برای دریافت کارت روی آن بزن؛ پس از دریافت به کارت های خودت منتقل می شود.</p></div><button class="btn secondary small" onclick="loadPoemCardGifts()">به روزرسانی</button></div>
- <div id="pendingPoemGifts" class="poem-gift-list"><div class="empty">برای مشاهده هدیه ها وارد حساب شو.</div></div>
- <div class="gift-owned-head"><h3>◆ کارت های من</h3><p class="muted">کارت هایی که دریافت کرده ای، اینجا می مانند.</p></div>
- <div id="ownedPoemCards" class="poem-gift-list"><div class="empty">برای مشاهده کارت ها وارد حساب شو.</div></div>
-</div>
 </div></div><div class="glass content hidden" id="duelRoom"><div class="duel-room-top"><span class="pill" id="duelRoomState">در حال اتصال…</span><span class="pill" id="duelRoomCounter">سؤال ۱ از ۳</span></div><div class="progress"><span id="duelProgress"></span></div><div id="duelCountdown" class="duel-countdown hidden"></div><div id="duelQuestion" class="poem-line"></div><div class="field"><label for="duelAnswer">پاسخ جای خالی</label><input id="duelAnswer" placeholder="پاسخ را بنویس" autocomplete="off"></div><button class="btn" id="duelAnswerBtn" onclick="duelSubmitAnswer()">ثبت پاسخ</button><div id="duelFeedback" class="notice"></div><div id="duelResult" class="hidden"></div></div></section>
 <section class="page" id="page-duel-match" data-page="duel-match">
  <div id="duelPrestart" class="duel-prestart hidden"><div class="duel-prestart-content"><div class="duel-prestart-label">SHERSHO · POETRY DUEL</div><h1 class="duel-prestart-title">آمادهٔ رقابت باشید!</h1><p class="muted">دو شاعر، سه سؤال مشترک؛ رقابت تا چند لحظهٔ دیگر شروع می شود.</p><div class="duel-prestart-versus"><div class="duel-prestart-player"><div style="font-size:32px;margin-bottom:8px">◆</div><div id="duelPrestartName1" class="duel-prestart-name">شاعر اول</div></div><div class="duel-prestart-vs">VS</div><div class="duel-prestart-player"><div style="font-size:32px;margin-bottom:8px">◆</div><div id="duelPrestartName2" class="duel-prestart-name">شاعر دوم</div></div></div><div id="duelPrestartCount" class="duel-prestart-count">۵</div><div class="duel-prestart-caption">شروع رقابت در…</div><div class="duel-prestart-sub">بعد از شمارش معکوس، سؤال اول برای هر دو بازیکن نمایش داده می شود.</div></div></div>
@@ -1929,81 +1909,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&documen
   window.setTimeout(()=>overlay.classList.add('is-exiting'),2600);
   window.setTimeout(()=>{overlay.remove();},3200);
 })();
-
-// ===== کارت شعر و هدیه بین دوستان =====
-const POEM_GIFT_CARDS={
- tavana:{title:'توانا بود هر که دانا بود',verse:'توانا بود هر که دانا بود\\nز دانش دل پیر برنا بود',author:'فردوسی'},
- khoda:{title:'به نام خداوند جان و خرد',verse:'به نام خداوند جان و خرد\\nکزین برتر اندیشه برنگذرد',author:'فردوسی'}
-};
-const POEM_GIFT_COST=50;
-let poemGiftTargetId='';
-function selectPoemGiftCard(key){
- const card=POEM_GIFT_CARDS[key];if(!card)return;
- $('poemGiftChoice').value=key;
- document.querySelectorAll('.gift-choice').forEach(b=>b.classList.toggle('active',b.dataset.poemKey===key));
- const title=$('poemGiftVisualTitle');if(title)title.textContent=card.title;
- const visual=$('poemGiftVisual');if(visual){visual.classList.remove('gift-card-change');void visual.offsetWidth;visual.classList.add('gift-card-change')}
-}
-function clearPoemGiftTarget(){
- poemGiftTargetId='';const n=$('poemGiftTarget');if(n)n.textContent='⌕ آیدی را وارد کن؛ هنگام ارسال بررسی می کنیم که این حساب دوست تأییدشدهٔ تو باشد.';
-}
-async function resolvePoemGiftTarget(){
- const field=$('poemGiftFriendId'),input=(field?.value||'').trim().replace(/^@/,'');
- if(!input)throw Error('ابتدا آیدی دوستت را وارد کن.');
- if(!sessionUser||!accessToken)throw Error('برای ارسال هدیه ابتدا وارد حساب شو.');
- const rows=await duelRest('ss_friends?select=friend_id,created_at&user_id=eq.'+encodeURIComponent(sessionUser.id)+'&order=created_at.desc');
- const ids=[...new Set((rows||[]).map(x=>x.friend_id).filter(Boolean))];
- if(!ids.length)throw Error('هنوز دوست تأییدشده ای نداری؛ ابتدا درخواست دوستی را بپذیرید.');
- const people=await duelRest('rpc/ss_get_public_profiles',{method:'POST',body:JSON.stringify({p_ids:ids})});
- const target=(people||[]).find(p=>String(p.id||'').toLowerCase()===input.toLowerCase()||String(p.username||'').replace(/^@/,'').toLowerCase()===input.toLowerCase());
- if(!target)throw Error('این آیدی در فهرست دوستان تأییدشدهٔ تو نیست. آیدی را دقیق بررسی کن.');
- poemGiftTargetId=target.id;
- const n=$('poemGiftTarget');if(n)n.innerHTML='✓ گیرنده تأیید شد: <span class="gift-recipient-name">'+esc(target.display_name||target.username||'دوست بیتو')+'</span>'+(target.username?' · @'+esc(target.username):'')+'<br>کارت فقط برای همین حساب ارسال می شود.';
- return target;
-}
-async function loadPoemGiftFriends(){
- const b=$('poemGiftBalance');if(b)b.textContent='موجودی فعلی: '+fmt(remoteProfile?.coins??getPlayer()?.coins??0)+' سکه';
-}
-async function sendPoemCardGift(){
- if(!sessionUser||!accessToken){openAuth();toast('برای هدیه کارت شعر وارد حساب شو.');return}
- const key=$('poemGiftChoice')?.value,card=POEM_GIFT_CARDS[key];
- if(!card)return toast('کارت شعر معتبر نیست.');
- const btn=$('sendPoemGiftBtn'),status=$('poemGiftStatus');if(btn){btn.disabled=true;btn.textContent='✦ در حال ارسال هدیه…'}
- try{
-  const target=await resolvePoemGiftTarget();
-  if(status)status.textContent='◇ در حال آماده سازی هدیه برای '+(target.display_name||target.username||'دوستت')+'…';
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/ss_send_poem_card_gift',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({p_recipient_id:target.id,p_poem_key:key})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||d.success===false)throw Error(d.message||d.details||d.hint||'ارسال کارت انجام نشد. تنظیمات کارت شعر در Supabase را اجرا کن.');
-  await refreshRemoteProfile();await loadPoemGiftFriends();if(status)status.textContent='✦ کارت «'+card.title+'» با هزینهٔ ۵۰ سکه فقط برای '+(target.display_name||target.username||'دوست انتخاب شده')+' ارسال شد.';toast('◇ کارت شعر برای همان دوست ارسال شد!');await loadPoemCardGifts();
- }catch(e){if(status)status.textContent=e.message||'ارسال کارت ناموفق بود.';toast(e.message||'ارسال کارت ناموفق بود.')}
- finally{if(btn){btn.disabled=false;btn.textContent='◇ ارسال کارت به همین دوست · ۵۰ سکه'}}
-}
-async function loadPoemCardGifts(){
- const pending=$('pendingPoemGifts'),owned=$('ownedPoemCards');if(!pending||!owned)return;
- if(!sessionUser||!accessToken){pending.innerHTML='<div class="empty">برای دیدن هدیه ها وارد حساب شو.</div>';owned.innerHTML='<div class="empty">برای دیدن کارت ها وارد حساب شو.</div>';return}
- pending.innerHTML='<div class="empty">در حال بارگذاری…</div>';owned.innerHTML='<div class="empty">در حال بارگذاری…</div>';
- try{
-  const [g,cards]=await Promise.all([
-   fetch(SUPABASE_URL+'/rest/v1/rpc/ss_my_pending_poem_card_gifts',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:'{}'}),
-   fetch(SUPABASE_URL+'/rest/v1/rpc/ss_my_poem_cards',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:'{}'})
-  ]);
-  const gd=await g.json().catch(()=>[]),cd=await cards.json().catch(()=>[]);
-  if(!g.ok)throw Error(gd.message||'دریافت هدیه ها ناموفق بود.');
-  if(!cards.ok)throw Error(cd.message||'دریافت کارت ها ناموفق بود.');
-  pending.innerHTML=gd.length?gd.map(x=>'<button type="button" class="poem-gift-item" onclick="claimPoemCardGift('+Number(x.id)+')"><h3>◇ '+esc(x.poem_title)+'</h3><p>'+esc(x.poem_verse)+'</p><div class="poem-gift-meta">از طرف '+esc(x.sender_username||'دوست بیتو')+' · برای دریافت بزن</div></button>').join(''):'<div class="empty">هنوز کارت هدیه ای نداری.</div>';
-  owned.innerHTML=cd.length?cd.map(x=>'<article class="poem-gift-item"><h3>◆ '+esc(x.poem_title)+'</h3><p>'+esc(x.poem_verse)+'</p><div class="poem-gift-meta">شاعر: '+esc(x.poem_author||'')+'</div></article>').join(''):'<div class="empty">هنوز کارت شعری دریافت نکرده ای.</div>';
- }catch(e){pending.innerHTML='<div class="empty">بارگذاری هدیه ها ناموفق بود: '+esc(e.message||'خطای سرور')+'</div>';owned.innerHTML='<div class="empty">کارت ها بارگذاری نشدند.</div>';console.warn('loadPoemCardGifts',e)}
-}
-async function claimPoemCardGift(id){
- if(!sessionUser||!accessToken){openAuth();return}
- try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/ss_claim_poem_card_gift',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+accessToken,'Content-Type':'application/json'},body:JSON.stringify({p_gift_id:id})});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok||d.success===false)throw Error(d.message||d.details||'دریافت کارت انجام نشد.');
-  toast('کارت شعر به فهرست کارت های تو اضافه شد.');await loadPoemCardGifts();
- }catch(e){toast(e.message||'دریافت کارت ناموفق بود.')}
-}
 
 </script>
 <script id="home-rank-settings-behavior">
@@ -3008,11 +2913,13 @@ select.beyto-native-select option{color:#f8fafc!important;background:#15152d!imp
     <button type="button" class="beyto-updates-close" onclick="closeBeytoUpdates()" aria-label="بستن پنجره">×</button>
     <div class="beyto-updates-header"><p class="beyto-updates-kicker">✦ ➤ نسخهٔ تازهٔ بیتو · آپدیت ویژه ✦</p><h2 id="beytoUpdatesTitle" class="beyto-updates-title">آخرین تغییرات بیتو</h2><p class="beyto-updates-intro">◆ همهٔ قابلیت های تازه را یک جا ببین و آمادهٔ بازی شو! ◆</p></div>
     <ul class="beyto-updates-list">
-      <li class="beyto-updates-item"><span class="beyto-updates-icon">▣</span><div><h3>فروشگاه اینترنتی جدید</h3><p>سبد خرید کشویی، بخش‌های جداگانهٔ سکه و اشتراک VIP، ثبت نام کاربری بیتو و ارسال سفارش به روبیکا.</p></div></li>
+      <li class="beyto-updates-item"><span class="beyto-updates-icon">▣</span><div><h3>فروشگاه اینترنتی جدید</h3><p>فروشگاه به حساب بازی متصل است؛ خریدها با کیف پول اختصاصی انجام می‌شوند و تاریخچه سفارش‌ها در پروفایل می‌ماند.</p></div></li>
       <li class="beyto-updates-item"><span class="beyto-updates-icon">✧</span><div><h3>خرید قاب با سکه</h3><p>قاب‌های پروفایل داخل خود بیتو هستند و خریدشان مستقیماً از موجودی سکهٔ حساب انجام می‌شود.</p></div></li>
       
       <li class="beyto-updates-item"><span class="beyto-updates-icon">✦</span><div><h3>کارت‌های خرید در حساب</h3><p>پس از تأیید و تخصیص خرید، کارت اختصاصی آن در پروفایل نمایش داده می‌شود و امکان دریافت آیتم وجود دارد.</p></div></li>
       <li class="beyto-updates-item"><span class="beyto-updates-icon">◈</span><div><h3>اینتروی تازهٔ استودیو لایت</h3><p>ورود سینمایی سریع‌تر با حرکت نوشته از سمت راست و افکت صوتی کوتاه.</p></div></li>
+      <li class="beyto-updates-item"><span class="beyto-updates-icon">◉</span><div><h3>کیف پول خرید و شارژ از روبیکا</h3><p>کیف پول مخصوص فروشگاه به حساب بیتو متصل است؛ برای درخواست شارژ از طریق روبیکا با پشتیبانی در ارتباط باش.</p></div></li>
+      <li class="beyto-updates-item"><span class="beyto-updates-icon">آ</span><div><h3>تایپوگرافی تازه و تجربه خلوت‌تر</h3><p>فونت استعداد با نوشته‌های خواناتر و برجسته‌تر؛ بخش ارسال کارت شعر به دوستان نیز از دوئل حذف شده است.</p></div></li>
     </ul>
     <div class="beyto-updates-footer"><button type="button" class="beyto-updates-done" onclick="closeBeytoUpdates()">دیدن نسخه 2.0</button></div>
   </div>
