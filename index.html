@@ -1069,7 +1069,7 @@ async function api(url,payload,token){const headers={'Content-Type':'application
 function getPlayer(){if(!sessionUser)return null;let p=state.players.find(x=>x.id===sessionUser.id);if(!p){p={id:sessionUser.id,displayName:sessionUser.display_name||sessionUser.user_metadata?.display_name||'بازیکن',username:sessionUser.username||sessionUser.user_metadata?.username||'',coins:0,score:0,level:1,games:0,invite:'SH-'+Math.random().toString(36).slice(2,6).toUpperCase(),ownedFrames:['default'],activeFrame:'default'};state.players.push(p);saveState()}p.displayName=sessionUser.display_name||p.displayName;p.username=sessionUser.username||p.username;ensureInventory(p);return p}
 function toggleNavMenu(force){const menu=$('mainNavMenu'),btn=$('navMenuToggle');if(!menu||!btn)return;const open=typeof force==='boolean'?force:!menu.classList.contains('open');menu.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'بستن منو':'باز کردن منو');btn.textContent=open?'✕':'☰'}document.addEventListener('click',e=>{const menu=$('mainNavMenu'),btn=$('navMenuToggle');if(menu?.classList.contains('open')&&!menu.contains(e.target)&&!btn?.contains(e.target))toggleNavMenu(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleNavMenu(false)});
 function updateNav(){const p=getPlayer(),logged=!!sessionUser;$('navAuth').classList.toggle('hidden',logged);$('navProfile').classList.toggle('hidden',!logged);$('navBalance').classList.toggle('hidden',!logged);if($('navAuthActions'))$('navAuthActions').classList.toggle('hidden',logged);if($('navProfile')){const displayName=(sessionUser?.display_name||sessionUser?.user_metadata?.display_name||p?.displayName||sessionUser?.username||'پروفایل').trim();$('navProfile').innerHTML=(p?avatarHtml(p,true):'<span class="beyto-nav-avatar-fallback">ب</span>')+'<span class="beyto-nav-profile-name">'+esc(displayName)+'</span><span class="beyto-nav-profile-arrow">⌄</span>';$('navProfile').setAttribute('aria-label','پروفایل '+displayName);$('navProfile').title='پروفایل '+displayName}$('navCoins').textContent=fmt(p?.coins??remoteProfile?.coins??0);if($('inviteCode'))$('inviteCode').textContent=p?.invite||'SH-0000'}
-function go(name){toggleNavMenu(false);if(name==='store'){openBeytoStoreIntro();return}if(name!=='home'&&!sessionUser){authReturnTo=name;openAuthMode('login',name);toast('برای ورود به این بخش، ابتدا وارد حساب بیتو شو.');return}if(name==='support'){setTimeout(()=>{if(sessionUser&&typeof supportLoadTickets==='function')supportLoadTickets();else if(typeof supportRenderTicketList==='function')supportRenderTicketList()},0)}if(name==='gather')name='friends';if(name==='tournament-match'&&!tournamentQuiz)return go('tournaments');if(name==='profile'&&!sessionUser){openAuth();toast('برای مشاهده پروفایل وارد حساب شو.');return}const targetPage=document.querySelector('.page[data-page="'+name+'"]');if(!targetPage){toast('صفحه موردنظر پیدا نشد: '+name);return}document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('active',p===targetPage);p.classList.remove('beyto-page-enter')});targetPage.classList.add('beyto-page-enter');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===(name==='duel-match'?'duel':name)));window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='duel-match'&&duelActive&&duelActive.status!=='finished'&&!duelResultWasSeen(duelActive.id))duelPaintCurrent(duelActive);if(name==='frames'){renderStore();refreshRemoteProfile().then(()=>{renderStore();if($('frameStoreBalance'))$('frameStoreBalance').textContent=fmt(getPlayer()?.coins??remoteProfile?.coins??0)})}if(name==='profile'){renderProfile();refreshRemoteProfile().then(()=>refreshVip()).then(()=>renderProfile())}if(name==='friends')renderFriends();if(name==='duel')duelRefreshAll();if(name==='rank'){startBeytoRankLiveUpdates();if(weeklyNeedsRefresh||weeklyRowsWeek!==weeklyStartDate()||!weeklyRows.length)refreshWeeklyLeaderboard()}else if(typeof beytoRankLiveTimer!=='undefined'&&beytoRankLiveTimer){clearInterval(beytoRankLiveTimer);beytoRankLiveTimer=null;}if(name==='guide')filterGuide();if(name==='friends'){}if(name==='tournaments'){renderTournaments();updateTournamentVip();refreshVip().then(updateTournamentVip)}if(name==='store'){renderStore();refreshRemoteProfile().then(()=>loadPoemGiftFriends())}if(name==='duel'){refreshRemoteProfile().then(()=>{loadPoemGiftFriends();loadPoemCardGifts()})}if(name==='road'){renderRoadMap();renderPoetHallAccess()}}
+function go(name){toggleNavMenu(false);if(name==='store'){openBeytoStoreIntro();return}if(name==='support'){setTimeout(()=>{if(sessionUser&&typeof supportLoadTickets==='function')supportLoadTickets();else if(typeof supportRenderTicketList==='function')supportRenderTicketList()},0)}if(name==='gather')name='friends';if(name==='tournament-match'&&!tournamentQuiz)return go('tournaments');if(name==='profile'&&!sessionUser){openAuth();toast('برای مشاهده پروفایل وارد حساب شو.');return}const targetPage=document.querySelector('.page[data-page="'+name+'"]');if(!targetPage){toast('صفحه موردنظر پیدا نشد: '+name);return}document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('active',p===targetPage);p.classList.remove('beyto-page-enter')});targetPage.classList.add('beyto-page-enter');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===(name==='duel-match'?'duel':name)));window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='duel-match'&&duelActive&&duelActive.status!=='finished'&&!duelResultWasSeen(duelActive.id))duelPaintCurrent(duelActive);if(name==='frames'){renderStore();refreshRemoteProfile().then(()=>{renderStore();if($('frameStoreBalance'))$('frameStoreBalance').textContent=fmt(getPlayer()?.coins??remoteProfile?.coins??0)})}if(name==='profile'){renderProfile();refreshRemoteProfile().then(()=>refreshVip()).then(()=>renderProfile())}if(name==='friends')renderFriends();if(name==='duel')duelRefreshAll();if(name==='rank'){startBeytoRankLiveUpdates();if(weeklyNeedsRefresh||weeklyRowsWeek!==weeklyStartDate()||!weeklyRows.length)refreshWeeklyLeaderboard()}else if(typeof beytoRankLiveTimer!=='undefined'&&beytoRankLiveTimer){clearInterval(beytoRankLiveTimer);beytoRankLiveTimer=null;}if(name==='guide')filterGuide();if(name==='friends'){}if(name==='tournaments'){renderTournaments();updateTournamentVip();refreshVip().then(updateTournamentVip)}if(name==='store'){renderStore();refreshRemoteProfile().then(()=>loadPoemGiftFriends())}if(name==='duel'){refreshRemoteProfile().then(()=>{loadPoemGiftFriends();loadPoemCardGifts()})}if(name==='road'){renderRoadMap();renderPoetHallAccess()}}
 let authReturnTo='home';function openAuth(){openAuthMode('login','home')}function openAuthMode(mode,returnTo){authMode=mode==='register'?'register':'login';if(returnTo)authReturnTo=returnTo;updateAuthMode();openModal('authModal');document.body.classList.add('auth-page-open');history.replaceState(null,'',location.pathname+location.search+(authMode==='register'?'#register':'#login'));setTimeout(()=>{const first=authMode==='register'?'displayName':'username';$(first)?.focus({preventScroll:true})},120)}function cancelAuthPage(){closeModal('authModal');document.body.classList.remove('auth-page-open');authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go('home')}function toggleAuthMode(){authMode=authMode==='login'?'register':'login';updateAuthMode();history.replaceState(null,'',location.pathname+location.search+(authMode==='register'?'#register':'#login'))}function updateAuthMode(){$('authTitle').textContent=authMode==='login'?'ورود به بیتو':'ساخت حساب بیتو';$('authDesc').textContent=authMode==='login'?'نام کاربری و رمز عبور خود را وارد کن.':'اطلاعات حساب جدیدت را وارد کن.';$('registerFields').classList.toggle('hidden',authMode!=='register');$('authSubmit').textContent=authMode==='login'?'ورود':'ثبت نام';$('authSwitch').textContent=authMode==='login'?'حساب نداری؟ ثبت نام کن':'حساب داری؟ وارد شو';$('userPassword').autocomplete=authMode==='login'?'current-password':'new-password'}
 async function submitAuth(){const username=$('username').value.trim().replace(/^@/,'').toLowerCase(),password=$('userPassword').value,payload={action:authMode,username,password};if(authMode==='register')payload.display_name=$('displayName').value.trim();if(!/^[a-z0-9_.-]{3,24}$/.test(username))return toast('نام کاربری باید ۳ تا ۲۴ نویسه انگلیسی، عدد یا علامت مجاز باشد.');if(password.length<8||password.length>128)return toast('رمز عبور باید حداقل ۸ و حداکثر ۱۲۸ نویسه باشد.');if(authMode==='register'&&(payload.display_name.length<2||payload.display_name.length>30))return toast('نام نمایشی باید ۲ تا ۳۰ نویسه باشد.');$('authSubmit').disabled=true;$('authSubmit').textContent=authMode==='register'?'در حال ساخت حساب…':'در حال ورود…';try{const d=await api(AUTH_API,payload);const s=d.session||d.data?.session||d.data||d;if(!s.access_token){if(authMode==='register'&&(d.user||d.data?.user)){throw Error('حساب ساخته شده، اما سرور توکن ورود برنگرداند. تنظیمات user-auth را بررسی کن؛ ثبت نام باید session/access_token برگرداند.')}throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.')}if(!s.refresh_token){throw Error('سرور نشست ماندگار برنگرداند؛ برای ماندن در حساب پس از رفرش، پاسخ user-auth باید refresh_token داشته باشد.')}authGeneration++;localStorage.setItem(REFRESH_KEY,s.refresh_token);localStorage.setItem(TOKEN_KEY,s.access_token);accessToken=s.access_token;sessionUser=d.user||d.data?.user||s.user||{id:s.user_id||s.id,username};if(!sessionUser.id)throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.');sessionUser.username=sessionUser.username||sessionUser.user_metadata?.username||username;sessionUser.display_name=sessionUser.display_name||sessionUser.user_metadata?.display_name||payload.display_name||username;localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username,display_name:sessionUser.display_name,user_metadata:sessionUser.user_metadata||{}}));scheduleTokenRefresh();closeModal('authModal');document.body.classList.remove('auth-page-open');getPlayer();await refreshRemoteProfile();await refreshVip();updateNav();renderRanks();toast(authMode==='register'?'حساب ساخته شد و وارد شدی.':'با موفقیت وارد شدی.');renderProfile();const destination=authReturnTo||'home';authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go(destination);setTimeout(()=>window.showStoreDeliveryWelcome?.(),450)}catch(e){console.error('Shersho auth error:',e);toast(e.message||'ورود یا ثبت نام انجام نشد.')}finally{$('authSubmit').disabled=false;updateAuthMode()}}
 function cacheSessionUser(){if(!sessionUser||!sessionUser.id)return;try{localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username||'',display_name:sessionUser.display_name||'',user_metadata:sessionUser.user_metadata||{}}))}catch(e){console.warn('ذخیره اطلاعات نمایشی نشست انجام نشد:',e)}}
@@ -4017,98 +4017,87 @@ function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
 </script>
 
-<style id="beyto-arcade-theme-2026-v1">
+<style id="beyto-arcade-theme-2026-v2">
 :root{
- --bg:#f6f1e7;--panel:#fffdf8;--line:#d9dfeb;--purple:#2457d6;--pink:#ff7a36;
- --cyan:#b8d832;--gold:#edaa27;--text:#17233c;--muted:#66738a;--green:#76a92b;
- --by-blue:#2457d6;--by-orange:#ff7a36;--by-lime:#b8d832;--by-ink:#17233c;--by-paper:#f6f1e7;
- color-scheme:light;
+ --bg:#f4f1e8;--panel:#fffdf7;--line:#10182024;--purple:#2458e8;--pink:#ff6138;
+ --cyan:#7895ff;--gold:#d8f36a;--text:#101820;--muted:#66717b;--green:#789b25;
+ --by-blue:#2458e8;--by-blue2:#7895ff;--by-orange:#ff6138;--by-lime:#d8f36a;
+ --by-ink:#101820;--by-paper:#f4f1e8;--by-white:#fffdf7;color-scheme:light
 }
 html,body{background:var(--by-paper)!important;color:var(--by-ink)!important}
-body{background-image:linear-gradient(#2457d60a 1px,transparent 1px),linear-gradient(90deg,#2457d60a 1px,transparent 1px)!important;background-size:28px 28px!important}
-body:before{z-index:-4!important;background:radial-gradient(ellipse at 10% 5%,#2457d61c,transparent 38%),radial-gradient(ellipse at 92% 18%,#ff7a3620,transparent 34%),radial-gradient(ellipse at 55% 100%,#b8d8321c,transparent 42%)!important}
-.aurora{opacity:.08!important;filter:blur(115px)!important}
-#particles{opacity:.12!important}
-.topbar,header.topbar,.beyto-topbar,.site-header{background:#f8f4ebed!important;border-bottom:1px solid #dce1eb!important;box-shadow:0 8px 30px #17233c0b!important}
-.nav{color:var(--by-ink)!important}
-.brand,.nav-home-brand,.nav-home-brand .brand{color:var(--by-ink)!important}
-.brand-symbol,.brand-mark,.beyto-clean-mark{background:linear-gradient(135deg,var(--by-blue),var(--by-orange) 68%,var(--by-lime))!important;color:white!important;box-shadow:0 12px 28px #2457d62b!important}
+body{font-family:Estedad,sans-serif!important;font-weight:600!important;background-image:linear-gradient(#17202a08 1px,transparent 1px),linear-gradient(90deg,#17202a08 1px,transparent 1px)!important;background-size:38px 38px!important}
+body:before{z-index:-4!important;background:radial-gradient(ellipse at 10% 5%,#2458e81b,transparent 38%),radial-gradient(ellipse at 92% 18%,#ff61381b,transparent 34%),radial-gradient(ellipse at 55% 100%,#d8f36a24,transparent 42%)!important}
+.aurora{opacity:.055!important;filter:blur(115px)!important}#particles{opacity:.1!important}
+.topbar,header.topbar,.beyto-topbar,.site-header{background:#f8f6f0ed!important;border:1px solid var(--by-ink)!important;box-shadow:4px 4px 0 var(--by-ink)!important}
+.nav{color:var(--by-ink)!important}.brand,.nav-home-brand,.nav-home-brand .brand{color:var(--by-ink)!important}
+.brand-symbol,.brand-mark,.beyto-clean-mark{background:var(--by-blue)!important;color:white!important;box-shadow:3px 3px 0 var(--by-orange)!important}
+.navlinks{background:#f8f6f0!important;border:1px solid var(--by-ink)!important;box-shadow:5px 5px 0 var(--by-ink)!important}
 .navlinks button,.ghost,.navlinks button:hover,.navlinks button.active{color:var(--by-ink)!important}
-.navlinks button:hover,.navlinks button.active{background:#2457d610!important;border-color:#2457d638!important}
-.btn,.beyto-clean-start,.nav-auth-cta.register,.beyto-updates-done{background:linear-gradient(105deg,var(--by-blue),#3479ed 54%,var(--by-orange))!important;color:#fff!important;border:1px solid #2457d62b!important;box-shadow:0 9px 24px #2457d62b!important}
-.btn.secondary,.btn.cyan,.btn.danger{background:linear-gradient(135deg,#fff,#edf1f8)!important;color:var(--by-ink)!important;border:1px solid #d7dfed!important;box-shadow:0 5px 16px #17233c0c!important}
-button:not(:disabled){-webkit-tap-highlight-color:transparent}
-.page{color:var(--by-ink)!important}
-.page h1,.page h2,.page h3,.page h4,.section-head h2,.page-title{color:var(--by-ink)!important}
-.page p,.page small,.page .muted,.muted{color:var(--muted)}
+.navlinks button:hover,.navlinks button.active{background:var(--by-lime)!important;border-color:var(--by-ink)!important}
+.nav-menu-toggle,.icon-nav-btn{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:2px 2px 0 var(--by-ink)!important}
+.nav-auth-cta,.btn,.beyto-clean-start,.beyto-updates-done{background:var(--by-blue)!important;color:#fff!important;border:1px solid var(--by-ink)!important;box-shadow:3px 3px 0 var(--by-ink)!important;font-weight:900!important}
+.nav-auth-cta:hover,.btn:hover,.beyto-clean-start:hover,.beyto-updates-done:hover{background:var(--by-orange)!important;color:#fff!important;transform:translate(-2px,-2px)!important;box-shadow:5px 5px 0 var(--by-ink)!important}
+.btn.secondary,.btn.cyan,.btn.danger,.ghost{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:2px 2px 0 var(--by-ink)!important}
+.btn.secondary:hover,.ghost:hover{background:var(--by-lime)!important}
+.page{color:var(--by-ink)!important}.page.active{display:block}
+.page h1,.page h2,.page h3,.page h4,.page-title,.section-head h2{color:var(--by-ink)!important;font-weight:900!important}
+.page p,.page small,.page label,.page .muted,.muted,.footer{color:var(--muted)!important}
+.page b,.page strong,.page th{color:var(--by-ink)!important}
 .glass,.feature,.content,.stat,.price-card,.mode-card,.match,.round,.frame-card,.vip-banner,.notice,
-.support-sidebar,.support-panel,.support-ticket,.beyto-support-launch{
- background:rgba(255,253,248,.94)!important;color:var(--by-ink)!important;border-color:#dbe1ec!important;
- box-shadow:0 14px 36px #17233c0b,inset 0 1px #fff!important;backdrop-filter:blur(16px)!important;
+.support-sidebar,.support-panel,.support-ticket,.beyto-support-launch,.guide-card,.game-mode-card,
+#page-solo .glass,#page-duel .glass,#page-friends .glass,#page-road .glass,#page-tournaments .glass,
+#page-rank .glass,#page-guide .glass,#page-profile .glass,#page-frames .glass{
+ background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;
+ box-shadow:4px 4px 0 #10182018!important;backdrop-filter:none!important
 }
-.feature:hover,.price-card:hover,.frame-card:hover{border-color:#2457d67a!important;box-shadow:0 18px 38px #2457d61a!important}
-.feature-icon,.mode-icon,.support-brand-mark{background:linear-gradient(135deg,#2457d61a,#ff7a361c)!important;border-color:#2457d62c!important;color:var(--by-blue)!important}
-.field input,.field select,.field textarea,.page input,.page select,.page textarea{
- background:#fffefa!important;color:var(--by-ink)!important;border:1px solid #cfd8e8!important;box-shadow:inset 0 1px 3px #17233c08!important
-}
-.field input:focus,.field select:focus,.field textarea:focus,.page input:focus,.page select:focus,.page textarea:focus{border-color:var(--by-blue)!important;box-shadow:0 0 0 3px #2457d61a!important}
-.field label{color:#34425b!important}
-.pill,.tag{background:#fff8e9!important;color:#91501e!important;border-color:#f1d4a9!important}
-.notice{background:#f4f7fc!important;color:#33415a!important}
-.notice.success{background:#f1f8e7!important;color:#42651b!important;border-color:#b8d88b!important}
-.notice.error{background:#fff1e9!important;color:#a3441b!important;border-color:#ffc39f!important}
+.feature:hover,.price-card:hover,.frame-card:hover,.game-mode-card:hover{border-color:var(--by-blue)!important;box-shadow:5px 5px 0 var(--by-blue)!important}
+.feature-icon,.mode-icon,.support-brand-mark{background:var(--by-lime)!important;border:1px solid var(--by-ink)!important;color:var(--by-ink)!important}
+.field input,.field select,.field textarea,.page input,.page select,.page textarea,
+input,select,textarea{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid #10182075!important}
+.field input::placeholder,.page input::placeholder,.page textarea::placeholder,input::placeholder,textarea::placeholder{color:#7b858c!important;opacity:1!important}
+.field input:focus,.field select:focus,.field textarea:focus,.page input:focus,.page select:focus,.page textarea:focus{border-color:var(--by-blue)!important;box-shadow:0 0 0 3px #2458e822!important;outline:none!important}
+.field label{color:var(--by-ink)!important;font-weight:800!important}
+select.beyto-native-select,#page-solo select.beyto-native-select,#gatherSetup select.beyto-native-select,#tournamentSetup select.beyto-native-select{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important}
+select.beyto-native-select option{background:#fffdf7!important;color:var(--by-ink)!important}
+.pill,.tag{background:#f0f3ff!important;color:#2446a2!important;border:1px solid #2458e84d!important}
+.notice{background:#fffdf7!important;color:var(--by-ink)!important}.notice.success{background:#f3f9df!important;color:#3f5b0d!important;border-color:#789b25!important}.notice.error{background:#fff0e9!important;color:#9e351d!important;border-color:#ff6138!important}
 .stats .stat b,.price,.poem-line{color:var(--by-blue)!important}
-.progress{background:#e5e9f1!important}.progress span{background:linear-gradient(90deg,var(--by-blue),var(--by-orange),var(--by-lime))!important}
-.answer{background:#fffefa!important;color:var(--by-ink)!important;border-color:#d8dfeb!important}
-.answer:hover:not(:disabled){background:#eef3ff!important;border-color:var(--by-blue)!important}
-.answer.correct{background:#f0f8e6!important;border-color:#86b53b!important;color:#41651c!important}
-.answer.wrong{background:#fff0e8!important;border-color:#ff9b69!important;color:#a3441b!important}
-.toast{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 18px 55px #17233c24!important}
-.modal-backdrop{background:#17233c8c!important}
-.modal,.dashboard,.dash-inner{background:#fffaf0!important;color:var(--by-ink)!important}
-.modal{border:1px solid #dbe1ec!important;box-shadow:0 25px 80px #17233c30!important}
+.progress{background:#e5e5dc!important}.progress span{background:linear-gradient(90deg,var(--by-blue),var(--by-orange),var(--by-lime))!important}
+.answer{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important}
+.answer:hover:not(:disabled){background:#eaf0ff!important;border-color:var(--by-blue)!important}
+.answer.correct{background:#f3f9df!important;border-color:#789b25!important;color:#3f5b0d!important}
+.answer.wrong{background:#fff0e9!important;border-color:var(--by-orange)!important;color:#9e351d!important}
+.toast{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:4px 4px 0 #10182030!important}
+.modal-backdrop{background:#101820a6!important}.modal,.dashboard,.dash-inner{background:#f4f1e8!important;color:var(--by-ink)!important}
+.modal{border:1px solid var(--by-ink)!important;box-shadow:7px 7px 0 #10182055!important}
 .modal h2,.dashboard h1,.dashboard h2,.dashboard h3{color:var(--by-ink)!important}
-.close,.admin-fab{background:#fff!important;color:var(--by-blue)!important;border:1px solid #d7dfed!important;box-shadow:0 8px 20px #17233c13!important}
-.footer{border-color:#d9dfeb!important;color:var(--muted)!important}
-.arena-topline{color:#5b6680!important}
-.arena-live-dot{background:var(--by-lime)!important;box-shadow:0 0 0 5px #b8d83227!important}
+.close,.admin-fab{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:2px 2px 0 var(--by-ink)!important}
+.footer{border-color:var(--by-ink)!important}
+.arena-topline{color:#46515b!important}.arena-live-dot{background:var(--by-lime)!important;box-shadow:0 0 0 5px #d8f36a55!important}
 .arena-kicker,.arena-section-heading small{color:var(--by-blue)!important}
 .arena-copy h1,.arena-copy h1 span{color:var(--by-ink)!important}
-.arena-copy h1 span{background:linear-gradient(100deg,var(--by-blue),var(--by-orange),#8eae25)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
-.arena-art .arena-emblem{background:linear-gradient(145deg,#2457d6,#ff7a36 70%,#b8d832)!important;color:#fff!important;box-shadow:0 22px 50px #2457d62e!important}
-.arena-ring{border-color:#2457d632!important;box-shadow:0 0 35px #2457d610!important}
-.arena-float{background:#fffdf8!important;color:var(--by-ink)!important;border-color:#dce2ed!important;box-shadow:0 12px 30px #17233c14!important}
-.arena-card{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 12px 28px #17233c0c!important}
-.arena-card i{color:var(--by-blue)!important}
-.arena-card:nth-child(2n) i{color:var(--by-orange)!important}
-.arena-card:hover{transform:translateY(-5px)!important;border-color:#2457d67a!important;box-shadow:0 18px 35px #2457d61c!important}
-.arena-shortcuts button{background:#fffdf8!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important}
-.beyto-updates-launch{background:#fff4df!important;color:#9b531e!important;border-color:#f2c58f!important;box-shadow:0 6px 16px #ff7a3617!important}
-.beyto-updates-modal{background:#17233c88!important}
-.beyto-updates-card{background:#fffaf0!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important;box-shadow:0 28px 85px #17233c38!important}
-.beyto-updates-title,.beyto-updates-card h3{color:var(--by-ink)!important}
-.beyto-updates-intro,.beyto-updates-card p{color:#66738a!important}
-.beyto-updates-item{background:#fff!important;border-color:#e0e5ed!important}
-.beyto-updates-icon{background:#edf2ff!important;color:var(--by-blue)!important}
-.beyto-updates-close{background:#fff!important;color:var(--by-ink)!important;border-color:#d9dfeb!important}
-.beyto-updates-kicker{color:#bd5d25!important}
-.beyto-updates-footer{border-color:#e0e5ed!important}
-.table-wrap{border-color:#d9dfeb!important;background:#fff!important}
-table{color:var(--by-ink)!important}th{background:#edf2fb!important;color:#263957!important}td{color:#34425b!important;border-color:#e6eaf1!important}
-.frame-card.equipped{border-color:#2457d6!important}.frame-card.owned{border-color:#91b94b!important}
-.beyto-store-intro,.by-store-intro-card{color:var(--by-ink)}
-#beytoStoreIntro .by-store-intro-card{background:#fffaf0!important;color:var(--by-ink)!important;border:1px solid #d9dfeb!important}
-#beytoStoreIntro .by-store-open{background:linear-gradient(120deg,var(--by-blue),#3479ed)!important;color:#fff!important}
-#beytoStoreIntro .by-store-frame{background:linear-gradient(120deg,var(--by-orange),#f5a13e)!important;color:#fff!important}
-@media(max-width:700px){
- .wrap{width:calc(100% - 22px)!important}
- .navlinks{scrollbar-width:none}
- .arena-hero{gap:16px!important}
- .arena-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .page .content{padding:16px!important}
- .modal-backdrop{padding:10px!important}
-}
+.arena-copy h1 span{background:linear-gradient(100deg,var(--by-blue),var(--by-orange))!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important}
+.arena-art .arena-emblem{background:var(--by-blue)!important;color:#fff!important;box-shadow:6px 6px 0 var(--by-orange)!important}
+.arena-ring{border-color:#2458e84d!important;box-shadow:none!important}
+.arena-float{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:4px 4px 0 #10182020!important}
+.arena-card{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:4px 4px 0 #10182020!important}
+.arena-card i{color:var(--by-blue)!important}.arena-card:nth-child(2n) i{color:var(--by-orange)!important}
+.arena-card:hover{transform:translate(-2px,-2px)!important;border-color:var(--by-blue)!important;box-shadow:6px 6px 0 var(--by-blue)!important}
+.arena-shortcuts button{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important}
+.beyto-updates-launch{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:2px 2px 0 var(--by-orange)!important}
+.beyto-updates-modal{background:#101820a6!important}.beyto-updates-card{background:#f4f1e8!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:7px 7px 0 #10182055!important}
+.beyto-updates-title,.beyto-updates-card h3{color:var(--by-ink)!important}.beyto-updates-intro,.beyto-updates-card p{color:#56616b!important}
+.beyto-updates-item{background:#fffdf7!important;border:1px solid #10182030!important}.beyto-updates-icon{background:var(--by-lime)!important;color:var(--by-ink)!important}
+.beyto-updates-close{background:#fffdf7!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important}
+.beyto-updates-kicker{color:var(--by-blue)!important}.beyto-updates-footer{border-color:#10182030!important}
+.table-wrap{border:1px solid var(--by-ink)!important;background:#fffdf7!important}table{color:var(--by-ink)!important}
+th{background:#e9edfa!important;color:var(--by-ink)!important}td{color:#26313a!important;border-color:#10182020!important}
+#beytoStoreIntro .by-store-intro-card{background:#f4f1e8!important;color:var(--by-ink)!important;border:1px solid var(--by-ink)!important;box-shadow:7px 7px 0 #10182055!important}
+#beytoStoreIntro .by-store-open{background:var(--by-blue)!important;color:#fff!important}
+#beytoStoreIntro .by-store-frame{background:var(--by-orange)!important;color:#fff!important}
+#beytoStoreIntro .by-store-intro-card h2,#beytoStoreIntro .by-store-intro-card p,#beytoStoreIntro .by-store-intro-card small{color:var(--by-ink)!important}
+@media(max-width:700px){.wrap{width:calc(100% - 22px)!important}.arena-hero{gap:16px!important}.arena-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}.page .content{padding:16px!important}.modal-backdrop{padding:10px!important}}
 @media(max-width:420px){.arena-cards{grid-template-columns:1fr!important}.arena-card{min-height:145px}}
-@media(prefers-reduced-motion:reduce){.arena-card,.feature,.btn,.page *{scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.arena-card,.feature,.btn,.page *{scroll-behavior:auto!important;animation-duration:.01ms!important}}
 </style>
 </body></html>
