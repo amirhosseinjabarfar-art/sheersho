@@ -3953,33 +3953,47 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
 </div>
 <script id="beyto-overlays-controller-v6">
 (function(){
+ const style=document.getElementById('beyto-overlays-v6');
+ if(style&&style.parentNode!==document.head)document.head.appendChild(style);
  const store=document.getElementById('beytoStoreChooserV6');
  const updates=document.getElementById('beytoUpdatesModal');
+ [updates,store].forEach(el=>{if(el&&el.parentNode!==document.body)document.body.appendChild(el)});
  let previousOverflow='';
  let activeOverlay=null;
- const adminIsOpen=()=>{const el=document.getElementById('adminDashboard');return !!(el&&el.classList.contains('show'))};
  function closeOverlay(el){
   if(!el)return;
-  el.classList.remove('is-open');el.setAttribute('aria-hidden','true');
-  if(activeOverlay===el){activeOverlay=null;document.body.style.overflow=previousOverflow}
+  el.classList.remove('is-open');
+  el.style.display='none';
+  el.style.visibility='hidden';
+  el.style.opacity='0';
+  el.style.pointerEvents='none';
+  el.setAttribute('aria-hidden','true');
+  if(activeOverlay===el){
+   activeOverlay=null;
+   document.body.style.overflow=previousOverflow;
+  }
  }
  function openOverlay(el){
-  if(!el||adminIsOpen())return;
+  if(!el)return;
   if(activeOverlay&&activeOverlay!==el)closeOverlay(activeOverlay);
   if(!activeOverlay)previousOverflow=document.body.style.overflow||'';
-  activeOverlay=el;el.classList.add('is-open');el.setAttribute('aria-hidden','false');
+  activeOverlay=el;
+  el.style.display='flex';
+  el.style.visibility='visible';
+  el.style.opacity='1';
+  el.style.pointerEvents='auto';
+  el.classList.add('is-open');
+  el.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
   const panel=el.querySelector('[role="dialog"]');
-  if(panel)requestAnimationFrame(()=>panel.focus({preventScroll:true}));
+  if(panel)requestAnimationFrame(()=>{try{panel.focus({preventScroll:true})}catch(_){panel.focus()}});
  }
  window.openBeytoStoreChooserV5=()=>openOverlay(store);
  window.closeBeytoStoreChooserV5=()=>closeOverlay(store);
  window.openBeytoUpdates=()=>openOverlay(updates);
  window.closeBeytoUpdates=()=>closeOverlay(updates);
  window.closeBeytoStoreIntro=window.closeBeytoStoreChooserV5;
- document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&activeOverlay)closeOverlay(activeOverlay);
- });
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeOverlay)closeOverlay(activeOverlay)});
 })();
 </script>
 </body></html>
