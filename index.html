@@ -4005,8 +4005,8 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
  </div>
 </div>
 <script id="beyto-store-intro-script">
-function openBeytoStoreIntro(){const admin=document.getElementById('adminDashboard');if(admin&&admin.classList.contains('show'))return;const m=document.getElementById('beytoStoreIntro');if(!m)return;window.closeBeytoUpdates?.();m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+function openBeytoStoreIntro(){const admin=document.getElementById('adminDashboard');if(admin&&admin.classList.contains('show'))return;const m=document.getElementById('beytoStoreIntro');if(!m)return;window.closeBeytoUpdates?.();m.style.display='flex';m.classList.add('show');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function closeBeytoStoreIntro(){const m=document.getElementById('beytoStoreIntro');if(!m)return;m.classList.remove('show');m.setAttribute('aria-hidden','true');m.style.display='';document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBeytoStoreIntro()});
 </script>
 
