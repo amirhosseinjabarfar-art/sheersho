@@ -76,6 +76,20 @@ if(isGame){
   }catch(e){toast(e.message||'ورود انجام نشد.')}finally{$('authSubmit').disabled=false;input.type='hidden';syncMode();$('authSubmit').textContent=authMode==='register'?'ثبت نام':'ورود'}
  };
  const oldRender=window.renderProfile;window.renderProfile=function(){oldRender?.();const root=$('profileContent');if(root&&accessToken)addCodeCard(root,accessToken,'dark')};
+
+ // ورود مرحله‌ای: ابتدا نام کاربری، سپس کد چهاررقمی
+ const usernameField=$('username').closest('.field');
+ const nextStep=document.createElement('button');nextStep.type='button';nextStep.className='btn cyan';nextStep.textContent='ادامه ← واردکردن کد';
+ nextStep.style.cssText='width:100%;margin:8px 0';
+ const backStep=document.createElement('button');backStep.type='button';backStep.className='ghost';backStep.textContent='تغییر نام کاربری';
+ backStep.style.cssText='display:block;margin:8px auto;color:#a5f3fc';
+ usernameField.insertAdjacentElement('afterend',nextStep);field.insertAdjacentElement('afterend',backStep);
+ function resetLoginStep(){if(authMode==='register'||legacyMode){nextStep.style.display='none';backStep.style.display='none';if(authMode==='register'){usernameField.style.display='';$('authSubmit').style.display=''}return}usernameField.style.display='';$('username').disabled=false;field.style.display='none';$('authSubmit').style.display='none';nextStep.style.display='block';backStep.style.display='none'}
+ nextStep.onclick=()=>{const name=$('username').value.trim().replace(/^@/,'').toLowerCase();if(!/^[a-z0-9_.-]{3,24}$/.test(name)){toast('ابتدا نام کاربری معتبر را وارد کن.');$('username').focus();return}$('username').value=name;$('username').disabled=true;nextStep.style.display='none';field.style.display='';$('authSubmit').style.display='';backStep.style.display='block';boxes.wrap.children[0]?.focus()};
+ backStep.onclick=()=>{boxes.clear();$('username').disabled=false;field.style.display='none';$('authSubmit').style.display='none';nextStep.style.display='block';backStep.style.display='none';$('username').focus()};
+ const baseSyncMode=syncMode;syncMode=function(){baseSyncMode();resetLoginStep()};
+ legacy.addEventListener('click',()=>{nextStep.style.display='none';backStep.style.display='none';usernameField.style.display='';$('username').disabled=false;$('authSubmit').style.display='';});
+
  syncMode();
 }
 if(isShop){
