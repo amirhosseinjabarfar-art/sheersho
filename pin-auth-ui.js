@@ -44,7 +44,7 @@ if(isGame){
  $('authSwitch').insertAdjacentElement('afterend',legacy);
  const original=window.submitAuth;
  let legacyMode=false;
- function syncMode(){const reg=window.authMode==='register';field.style.display=reg?'none':'';if(boxes?.wrap)boxes.wrap.style.display=reg?'none':'';input.value='';if(boxes?.wrap)[...boxes.wrap.children].forEach(x=>x.value='');legacy.style.display=reg?'none':'';$('authDesc').textContent=reg?'نام کاربری و نام نمایشی را وارد کن؛ سیستم کد اختصاصی‌ات را می‌سازد.':'ابتدا نام کاربری را وارد کن، سپس کد ۴ رقمی اختصاصی را بزن.';if(!legacyMode){const label=field.querySelector('label');if(label)label.textContent='کد اختصاصی ۴ رقمی'}}
+ function syncMode(){const reg=authMode==='register';field.style.display=reg?'none':'';if(boxes?.wrap)boxes.wrap.style.display=reg?'none':'';input.value='';if(boxes?.wrap)[...boxes.wrap.children].forEach(x=>x.value='');legacy.style.display=reg?'none':'';$('authDesc').textContent=reg?'نام کاربری و نام نمایشی را وارد کن؛ سیستم کد اختصاصی‌ات را می‌سازد.':'ابتدا نام کاربری را وارد کن، سپس کد ۴ رقمی اختصاصی را بزن.';if(!legacyMode){const label=field.querySelector('label');if(label)label.textContent='کد اختصاصی ۴ رقمی'}}
  const oldUpdate=window.updateAuthMode;window.updateAuthMode=function(){oldUpdate?.();legacyMode=false;syncMode()};
  legacy.onclick=()=>{legacyMode=true;field.style.display='';boxes.wrap.style.display='none';input.type='password';input.hidden=false;input.style.display='block';input.placeholder='رمز عبور قبلی';field.querySelector('label').textContent='رمز عبور قدیمی';$('authDesc').textContent='فقط برای حساب‌های قدیمی که هنوز کد اختصاصی ندارند.';$('authSubmit').textContent='ورود و ساخت کد اختصاصی'};
  window.submitAuth=async function(){
@@ -58,7 +58,7 @@ if(isGame){
     return;
    }
    let d;
-   if(window.authMode==='register'){
+   if(authMode==='register'){
     const display_name=$('displayName').value.trim();if(display_name.length<2||display_name.length>30)throw Error('نام نمایشی باید ۲ تا ۳۰ نویسه باشد.');
     d=await request('register',{username,display_name});
    }else{
@@ -70,10 +70,10 @@ if(isGame){
    sessionUser.username=sessionUser.user_metadata?.username||username;sessionUser.display_name=sessionUser.user_metadata?.display_name||$('displayName')?.value||username;
    localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username,display_name:sessionUser.display_name,user_metadata:sessionUser.user_metadata||{}}));
    scheduleTokenRefresh?.();closeModal('authModal');document.body.classList.remove('auth-page-open');getPlayer?.();await refreshRemoteProfile?.();await refreshVip?.();updateNav?.();renderRanks?.();renderProfile?.();
-   if(window.authMode==='register')showCode(d.pin);
-   toast(window.authMode==='register'?'حساب ساخته شد؛ کد اختصاصی را یادداشت کن.':'با موفقیت وارد شدی.');
+   if(authMode==='register')showCode(d.pin);
+   toast(authMode==='register'?'حساب ساخته شد؛ کد اختصاصی را یادداشت کن.':'با موفقیت وارد شدی.');
    const destination=authReturnTo||'home';authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go?.(destination);
-  }catch(e){toast(e.message||'ورود انجام نشد.')}finally{$('authSubmit').disabled=false;input.type='hidden';syncMode();$('authSubmit').textContent=window.authMode==='register'?'ثبت نام':'ورود'}
+  }catch(e){toast(e.message||'ورود انجام نشد.')}finally{$('authSubmit').disabled=false;input.type='hidden';syncMode();$('authSubmit').textContent=authMode==='register'?'ثبت نام':'ورود'}
  };
  const oldRender=window.renderProfile;window.renderProfile=function(){oldRender?.();const root=$('profileContent');if(root&&accessToken)addCodeCard(root,accessToken,'dark')};
  syncMode();
