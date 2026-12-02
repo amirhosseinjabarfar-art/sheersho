@@ -4044,7 +4044,7 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
 #byTourPointer{position:fixed;z-index:2147483599;display:none;pointer-events:none;color:#f5cf70;font:900 14px Estedad,sans-serif;text-shadow:0 2px 8px #000;filter:drop-shadow(0 3px 8px #000);animation:byTourPointPulse .8s ease-in-out infinite alternate}
 #byTourPointer span{display:inline-block;padding:7px 11px;border:1px solid #f5cf70;border-radius:12px;background:#101827ed}
 @keyframes byTourPointPulse{to{transform:translateY(-7px) scale(1.04)}}
-#beytoWelcomeTour:not(.by-tour-intro) .by-tour-portrait{display:none}
+#beytoWelcomeTour .by-tour-portrait{display:none!important}#beytoWelcomeTour.by-tour-home-poet .by-tour-portrait{display:grid!important}
 #beytoWelcomeTour.by-tour-intro .by-tour-portrait{display:grid}
 #beytoWelcomeTour.by-tour-intro .by-tour-panel{max-height:min(92dvh,850px)}
 #beytoWelcomeTour .by-tour-mouth{transform-box:fill-box;transform-origin:center;animation:byTourTalk .24s ease-in-out infinite alternate}
@@ -4120,10 +4120,10 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   $t('byTourCount').textContent='مرحلهٔ '+(index+1).toLocaleString('fa-IR')+' از '+steps.length.toLocaleString('fa-IR');
   $t('byTourProgress').style.width=((index+1)/steps.length*100)+'%';
   $t('byTourNext').textContent=index===0?'شروع آشنایی ←':index===steps.length-1?'پایان راهنما ✓':'مرحلهٔ بعد ←';
-  $t('byTourSkip').style.display='none';
+  const skipButton=$t('byTourSkip');if(skipButton)skipButton.style.display='none';
   $t('byTourLock').textContent=mandatory?'این آموزش برای حساب تازه‌ساخته‌شده است؛ برای فعال‌شدن بیتو، تا پایان همراه فردوسی بمان.':'می‌توانی هر زمان خواستی این راهنمای اختیاری را رد کنی.';
   if(typeof closeBeytoStoreChooserV5==='function')closeBeytoStoreChooserV5();
-  const intro=(index===0||index===steps.length-1);root.classList.toggle('by-tour-intro',intro);root.classList.toggle('by-tour-guided',!intro);
+  const intro=(index===0||index===steps.length-1);const showPoet=(s.page==='home'&&intro);root.classList.toggle('by-tour-intro',showPoet);root.classList.toggle('by-tour-home-poet',showPoet);root.classList.toggle('by-tour-guided',!intro);
   if(highlighted){highlighted.classList.remove('by-tour-target-highlight');highlighted=null}if(guidePointer)guidePointer.style.display='none';
   if(s.page&&sessionUser){try{go(s.page)}catch(e){console.warn('رفتن به بخش راهنما:',e)}}
   if(!intro){setTimeout(()=>{const page=document.querySelector('.page.active');if(!page)return;const storeTarget=s.page==='store'?document.querySelector('#beytoStoreChooserV6 .by6-action.online'):null;const candidates=[...page.querySelectorAll('button:not(:disabled),a,[role="button"],input,select')].filter(el=>el.getClientRects().length&&!el.closest('#beytoWelcomeTour'));const target=storeTarget||candidates[0]||page.querySelector('h1,h2,h3,.page-title')||page;highlighted=target;target.classList.add('by-tour-target-highlight');target.scrollIntoView({behavior:'smooth',block:'center'});if(guidePointer){const b=target.getBoundingClientRect();guidePointer.style.display='block';guidePointer.style.left=Math.max(8,Math.min(innerWidth-130,b.left+b.width/2-55))+'px';guidePointer.style.top=Math.max(8,b.top-52)+'px';}},380)}
