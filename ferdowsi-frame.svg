@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="قاب فردوسی جاودان">
+  <defs>
+    <linearGradient id="pbg" x2="1" y2="1"><stop stop-color="#31465a"/><stop offset="1" stop-color="#101827"/></linearGradient>
+    <linearGradient id="pbeard" x2="0" y2="1"><stop stop-color="#fff3d4"/><stop offset="1" stop-color="#99958c"/></linearGradient>
+    <linearGradient id="ferdowsiFrameGold"><stop stop-color="#fff1b8"/><stop offset=".45" stop-color="#b7791f"/><stop offset="1" stop-color="#f9df91"/></linearGradient>
+  </defs>
+  <svg x="21.3" y="21.3" width="77.4" height="77.4" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="60" fill="url(#pbg)"/>
+    <circle cx="60" cy="60" r="57" fill="none" stroke="#e8c879" stroke-width="2.5"/>
+    <circle cx="60" cy="60" r="52" fill="none" stroke="#e8c879" stroke-width=".8" stroke-dasharray="2 3"/>
+    <path d="M12 120q5-31 27-39h42q22 8 27 39" fill="#26394e" stroke="#c89a50" stroke-width="1.5"/>
+    <path d="M40 43q-3-25 20-29 26-2 28 30l-4 24q-6 15-24 15-17-2-20-18z" fill="#d9b792"/>
+    <path d="M34 47Q28 9 59 7q32-3 37 39L84 34 71 20 48 24 39 48Z" fill="#e5dfd3"/>
+    <path d="M38 37q12-19 25-18 18-1 27 17l-3-20Q65-1 43 14Z" fill="#71543b"/>
+    <path d="M38 51q-8 25 17 51l7-13-8-18-1-21zM82 50q9 28-17 52l-7-13 8-18 1-21z" fill="#d8d1c5"/>
+    <path d="M42 55q8-5 15 0m8 0q7-5 15 0" stroke="#624b3b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M60 58l-4 12 7 2" stroke="#9c7156" stroke-width="1.7" fill="none"/>
+    <path d="M47 77q13 7 26 0l-4 27q-9 13-18 0z" fill="url(#pbeard)" stroke="#a9a397" stroke-width=".8"/>
+    <path d="M53 81l-1 20m8-22v27m8-25 2 19" stroke="#fff7e6" stroke-width="1.5" opacity=".85"/>
+    <path d="M42 120q5-25 18-25t18 25" fill="none" stroke="#e8c879" stroke-width="2.2"/>
+  </svg>
+  <circle cx="60" cy="60" r="49" fill="none" stroke="url(#ferdowsiFrameGold)" stroke-width="5"/>
+  <circle cx="60" cy="60" r="55" fill="none" stroke="#e8c879" stroke-width="1.7" stroke-dasharray="3 5"/>
+  <path d="M60 2 66 12 78 7 80 20 94 20 92 33 106 39 98 51 110 60 98 69 106 82 92 87 94 100 80 100 78 113 66 108 60 118 54 108 42 113 40 100 26 100 28 87 14 82 22 69 10 60 22 51 14 39 28 33 26 20 40 20 42 7 54 12Z" fill="none" stroke="#d7a94b" stroke-width="1.3"/>
+</svg>
