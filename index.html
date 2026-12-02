@@ -4126,10 +4126,10 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   const intro=(index===0||index===steps.length-1);root.classList.toggle('by-tour-intro',intro);root.classList.toggle('by-tour-guided',!intro);
   if(highlighted){highlighted.classList.remove('by-tour-target-highlight');highlighted=null}if(guidePointer)guidePointer.style.display='none';
   if(s.page&&sessionUser){try{go(s.page)}catch(e){console.warn('رفتن به بخش راهنما:',e)}}
-  if(!intro){setTimeout(()=>{const page=document.querySelector('.page.active');if(!page)return;const candidates=[...page.querySelectorAll('button:not(:disabled),a,[role="button"],input,select')].filter(el=>el.getClientRects().length&&!el.closest('#beytoWelcomeTour'));const target=candidates[0]||page.querySelector('h1,h2,h3,.page-title')||page;highlighted=target;target.classList.add('by-tour-target-highlight');target.scrollIntoView({behavior:'smooth',block:'center'});if(guidePointer){const b=target.getBoundingClientRect();guidePointer.style.display='block';guidePointer.style.left=Math.max(8,Math.min(innerWidth-130,b.left+b.width/2-55))+'px';guidePointer.style.top=Math.max(8,b.top-52)+'px';}},380)}
+  if(!intro){setTimeout(()=>{const page=document.querySelector('.page.active');if(!page)return;const storeTarget=s.page==='store'?document.querySelector('#beytoStoreChooserV6 .by6-action.online'):null;const candidates=[...page.querySelectorAll('button:not(:disabled),a,[role="button"],input,select')].filter(el=>el.getClientRects().length&&!el.closest('#beytoWelcomeTour'));const target=storeTarget||candidates[0]||page.querySelector('h1,h2,h3,.page-title')||page;highlighted=target;target.classList.add('by-tour-target-highlight');target.scrollIntoView({behavior:'smooth',block:'center'});if(guidePointer){const b=target.getBoundingClientRect();guidePointer.style.display='block';guidePointer.style.left=Math.max(8,Math.min(innerWidth-130,b.left+b.width/2-55))+'px';guidePointer.style.top=Math.max(8,b.top-52)+'px';}},380)}
  }
  function open(forceMandatory){
-  mandatory=!!forceMandatory;index=0;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();if(musicOn)startMusic();
+  mandatory=!!forceMandatory;index=0;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='';render();musicOn=true;startMusic();
  }
  function close(completed){
   root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';
