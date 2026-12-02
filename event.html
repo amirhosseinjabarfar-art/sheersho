@@ -27,7 +27,7 @@ footer{padding:26px 0 35px;text-align:center;color:#a89c83;font-size:12px}
 .event-account{background:radial-gradient(ellipse at 50% 0%,#d6a84f20,transparent 65%),linear-gradient(145deg,#1d1b25,#10131d)}
 .event-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}.event-stats>div{padding:15px 10px;text-align:center;border:1px solid #e8c87945;border-radius:17px;background:#e8c8790d;min-width:0}.event-stats span{display:block;color:#f2d58f;font-size:21px}.event-stats b{display:block;color:#fff0bd;font-size:clamp(20px,3vw,30px);margin:5px 0;font-variant-numeric:tabular-nums}.event-stats small{color:#c5b99d;font-size:10px}
 .frame-premium{background:radial-gradient(ellipse at 20% 50%,#b8843820,transparent 55%),linear-gradient(145deg,#1a1b27,#11121a)}.frame-circle{width:160px;height:160px;padding:8px;background:conic-gradient(#fff4c9,#8b5a20,#fff0ad,#d1a34b,#fff4c9);box-shadow:0 0 45px #e8c87977,0 0 90px #d6a84f28}.frame-inner{border:4px solid #281d12}.frame-preview{grid-template-columns:180px 1fr;gap:28px}.frame-premium .btn{margin:8px 0 12px}
-#podium{align-items:end;gap:12px}.top-card{min-height:155px;display:flex;flex-direction:column;justify-content:center;border-radius:20px;background:linear-gradient(160deg,#ffffff12,#ffffff04);transition:.25s}.top-card:first-child{border-color:#f6d77c99;box-shadow:0 0 28px #facc1517;transform:translateY(-8px)}.top-card b{font-size:14px}.top-card small{font-size:12px}
+#podium{align-items:end;gap:12px}.top-card{min-height:155px;display:flex;flex-direction:column;justify-content:center;border-radius:20px;background:linear-gradient(160deg,#ffffff12,#ffffff04);transition:.25s}.top-card.first{border-color:#f6d77c99;box-shadow:0 0 28px #facc1517;transform:translateY(-8px);min-height:180px}.top-card b{font-size:14px}.top-card small{font-size:12px}
 #rows tr{transition:background .2s}#rows tr:hover{background:#e8c87913}#rows tr.me{background:#e8c87920;box-shadow:inset -3px 0 #e8c879}#rows td:first-child{font-weight:900;color:#f3d78f}
 @media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.event-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.frame-preview{grid-template-columns:1fr;text-align:center}.frame-circle{margin:auto}}
 @media(max-width:420px){.event-stats>div{padding:12px 5px}.event-stats b{font-size:22px}.hero h1{font-size:49px}.top-card{min-height:140px;padding:10px 6px}}
@@ -70,5 +70,5 @@ async function loadBoard(){$('boardStatus').textContent='در حال دریاف�
 $('refreshBoard').addEventListener('click',loadBoard);
 if(Date.now()<START.getTime())$('eventStatus').textContent='رویداد هنوز آغاز نشده است.';
 if(Date.now()>=END.getTime()){location.replace('index.html')}else{remaining();setInterval(remaining,1000);loadBoard();loadStats();checkFrame();setInterval(loadBoard,30000);setInterval(loadStats,30000)}
-<\/script>
+</script>
 </body></html>
