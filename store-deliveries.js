@@ -112,7 +112,7 @@
     if(!rows.length)return;
     const overlay=document.createElement("div");
     overlay.id="beytoGiftWelcome";
-    overlay.innerHTML='<section class="beyto-gift-welcome-card" role="dialog" aria-modal="true" aria-labelledby="beytoGiftWelcomeTitle"><header class="beyto-gift-welcome-head"><div class="emblem">✦</div><span class="pill">BEYTO · ONLINE STORE</span><h2 id="beytoGiftWelcomeTitle">خرید از فروشگاه اینترنتی</h2><p>خریدهای ثبت‌شده برای حساب تو در این بخش نمایش داده می‌شوند. برای فعال‌سازی هر مورد، کارت مربوط به آن را انتخاب کن.</p></header><div class="beyto-gift-welcome-list" id="beytoGiftWelcomeList"></div><button type="button" class="beyto-gift-welcome-close" id="beytoGiftWelcomeClose">فعلاً بعداً</button></section>';
+    overlay.innerHTML='<section class="beyto-gift-welcome-card" role="dialog" aria-modal="true" aria-labelledby="beytoGiftWelcomeTitle"><header class="beyto-gift-welcome-head"><div class="emblem">✦</div><span class="pill">BEYTO · ONLINE STORE</span><h2 id="beytoGiftWelcomeTitle">خرید از فروشگاه اینترنتی</h2><p>خریدهای ثبت‌شدهٔ تو اینجا هستند. همهٔ کارت‌ها را یکی‌یکی دریافت کن تا پنجره به‌صورت خودکار بسته شود.</p></header><div class="beyto-gift-welcome-list" id="beytoGiftWelcomeList"></div></section>';
     document.body.appendChild(overlay);
     const list=overlay.querySelector("#beytoGiftWelcomeList");
     list.innerHTML=rows.map((item,index)=>{
@@ -123,8 +123,7 @@
       const description="";
       return '<article class="store-delivery-card" data-delivery-id="'+esc(item.id)+'" style="animation-delay:'+Math.min(index*100,500)+'ms"><span class="status">'+(isVip?"خرید اشتراک VIP":"خرید سکه")+'</span><h4>✦ '+((isVip?"اشتراک VIP":Number(item.quantity||0).toLocaleString("fa-IR")+" سکه"))+'</h4><p>'+details+' برای حساب تو ثبت شده است.</p>'+description+'<button class="btn" type="button" onclick="claimBeytoStoreDelivery(\''+item.id+'\',this)">مشاهده خرید و فعال‌سازی ✦</button></article>';
     }).join("");
-    overlay.querySelector("#beytoGiftWelcomeClose").addEventListener("click",closeGiftWelcome);
-    overlay.addEventListener("click",event=>{if(event.target===overlay)closeGiftWelcome()});
+
   }
 
   window.loadStoreDeliveries = async function () {
@@ -150,25 +149,55 @@
     const card=button?.closest(".store-delivery-card");
     if(card)card.classList.add("claiming");
     if(button){button.disabled=true;button.textContent="در حال فعال‌سازی خرید…";}
+    let result;
     try{
-      const result=await userRequest({action:"claim",delivery_id:id});
-      const delivery=result.delivery||{};
+      result=await userRequest({action:"claim",delivery_id:id});
+    }catch(error){
+      if(card)card.classList.remove("claiming");
+      if(button){button.disabled=false;button.textContent="مشاهده خرید و فعال‌سازی ✦";}
+      if(typeof toast==="function")toast(error.message||"ثبت خرید انجام نشد.");
+      return;
+    }
+    const delivery=result.delivery||{};
+    try{
       if(typeof refreshRemoteProfile==="function")await refreshRemoteProfile();
       if(typeof refreshVip==="function")await refreshVip();
       if(typeof renderProfile==="function")renderProfile();
       if(typeof updateTournamentVip==="function")updateTournamentVip();
-      closeGiftWelcome();
-      if(typeof go==="function")go("home");
-      if(typeof updateNav==="function")updateNav();
       if(delivery.item_type==="vip"){
         setTimeout(()=>showVipActivation(delivery.duration_days,vipInfo?.endsAt),350);
       }else if(typeof toast==="function"){
         toast(Number(delivery.quantity||0).toLocaleString("fa-IR")+" سکه به موجودی حساب تو اضافه شد!");
       }
+    }catch(refreshError){console.warn("به‌روزرسانی حساب پس از دریافت خرید:",refreshError)}
+    try{
+      const data=await userRequest({action:"list"});
+      const pending=(data.deliveries||[]).filter(item=>item.status==="pending"&&(item.item_type==="coins"||item.item_type==="vip"));
+      renderGiftWelcome(pending);
+      if(!pending.length){
+        closeGiftWelcome();
+        if(typeof go==="function")go("home");
+        if(typeof updateNav==="function")updateNav();
+        if(typeof toast==="function")toast("همهٔ خریدها با موفقیت دریافت شدند.");
+      }else if(typeof toast==="function"){
+        toast("این خرید دریافت شد؛ "+pending.length.toLocaleString("fa-IR")+" خرید دیگر باقی مانده است.");
+      }
     }catch(error){
-      if(card)card.classList.remove("claiming");
-      if(button){button.disabled=false;button.textContent="مشاهده خرید و فعال‌سازی ✦";}
-      if(typeof toast==="function")toast(error.message||"ثبت خرید انجام نشد.");
+      card?.remove();
+      const overlay=document.getElementById("beytoGiftWelcome");
+      const note=overlay?.querySelector(".beyto-gift-welcome-head p");
+      if(note)note.textContent="این خرید ثبت شد. برای بررسی و نمایش بقیهٔ خریدها، بارگذاری دوباره را بزن.";
+      if(overlay&&!overlay.querySelector("#beytoGiftRetry")){
+        const retry=document.createElement("button");
+        retry.id="beytoGiftRetry";
+        retry.type="button";
+        retry.className="btn";
+        retry.textContent="بارگذاری دوبارهٔ خریدها";
+        retry.style.cssText="width:100%;margin-top:16px";
+        retry.addEventListener("click",()=>window.loadStoreDeliveries());
+        overlay.querySelector(".beyto-gift-welcome-card")?.appendChild(retry);
+      }
+      if(typeof toast==="function")toast("خرید ثبت شد؛ برای دریافت بقیه، فهرست را دوباره بارگذاری کن.");
     }
   };
 
