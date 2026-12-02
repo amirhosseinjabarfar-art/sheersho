@@ -877,7 +877,7 @@ input,textarea,select,button{font-weight:800!important}
 <main class="wrap">
 <section class="page active beyto-home-clean" id="page-home" data-page="home">
 <div class="arena-topline"><span class="arena-live-dot"></span><span>دنیای رقابت‌های ادبی</span><span>✦ فصل تازه شروع شده</span><button class="beyto-updates-launch" onclick="openBeytoUpdates()" aria-haspopup="dialog" aria-controls="beytoUpdatesModal">خبرهای تازه ↗</button></div>
-<div class="arena-hero"><div class="arena-copy"><div class="arena-kicker">BEYTO <i></i> بازی شعر و سرعت</div><h1>هر بیت،<br><span>یک نبرد تازه</span></h1><p>شعرها را کامل کن، دوستانت را به چالش بکش و نامت را در تالار قهرمانان ثبت کن.</p><div class="arena-actions"><button class="beyto-clean-start" onclick="go('start')"><span>▶</span> ورود به میدان بازی <b>←</b></button><button class="arena-ghost" onclick="go('rank')">♛ دیدن قهرمانان</button></div><div class="arena-proof">✦ بازی کن <i></i> امتیاز بگیر <i></i> افسانه شو</div></div>
+<div class="arena-hero"><div class="arena-copy"><div class="arena-kicker">BEYTO <i></i> بازی شعر و سرعت</div><h1>هر بیت،<br><span>یک نبرد تازه</span></h1><p>شعرها را کامل کن، دوستانت را به چالش بکش و نامت را در تالار قهرمانان ثبت کن.</p><div class="arena-actions"><button class="beyto-clean-start" onclick="go('start')"><span>▶</span> ورود به میدان بازی <b>←</b></button><button class="arena-ghost" onclick="go('rank')">♛ دیدن قهرمانان</button><button class="arena-ghost" id="beytoWelcomeGuideBtn" onclick="window.beytoStartWelcomeTour(false)">✦ راهنمای بیتو</button></div><div class="arena-proof">✦ بازی کن <i></i> امتیاز بگیر <i></i> افسانه شو</div></div>
 <div class="arena-art"><div class="arena-ring ring-a"></div><div class="arena-ring ring-b"></div><div class="arena-emblem"><small>بِ</small><b>ب</b><span>BEYTO ARENA</span></div><div class="arena-float arena-float-score"><i>✧</i><span><small>هر پاسخ درست</small><b>+ امتیاز</b></span></div><div class="arena-float arena-float-rank"><i>♛</i><span><small>هدف نهایی</small><b>پادشاه بیتو</b></span></div></div></div>
 <div class="arena-section-heading"><div><small>CHOOSE YOUR ARENA</small><h2>میدان بعدی تو کجاست؟</h2><p>هر حالت، یک سبک تازه از رقابت</p></div><span>✳</span></div>
 <div class="arena-cards">
@@ -999,7 +999,7 @@ function toggleNavMenu(force){const menu=$('mainNavMenu'),btn=$('navMenuToggle')
 function updateNav(){const p=getPlayer(),logged=!!sessionUser;$('navAuth').classList.toggle('hidden',logged);$('navProfile').classList.toggle('hidden',!logged);$('navBalance').classList.toggle('hidden',!logged);if($('navAuthActions'))$('navAuthActions').classList.toggle('hidden',logged);if($('navProfile')){const displayName=(sessionUser?.display_name||sessionUser?.user_metadata?.display_name||p?.displayName||sessionUser?.username||'پروفایل').trim();$('navProfile').innerHTML=(p?avatarHtml(p,true):'<span class="beyto-nav-avatar-fallback">ب</span>')+'<span class="beyto-nav-profile-name">'+esc(displayName)+'</span><span class="beyto-nav-profile-arrow">⌄</span>';$('navProfile').setAttribute('aria-label','پروفایل '+displayName);$('navProfile').title='پروفایل '+displayName}$('navCoins').textContent=fmt(p?.coins??remoteProfile?.coins??0);if($('inviteCode'))$('inviteCode').textContent=p?.invite||'SH-0000'}
 function go(name){toggleNavMenu(false);if(name==='store'){openBeytoStoreChooserV5();return}if(name!=='home'&&!sessionUser){authReturnTo=name;openAuthMode('login',name);toast('برای ورود به این بخش، ابتدا وارد حساب بیتو شو.');return}if(name==='support'){setTimeout(()=>{if(sessionUser&&typeof supportLoadTickets==='function')supportLoadTickets();else if(typeof supportRenderTicketList==='function')supportRenderTicketList()},0)}if(name==='gather')name='friends';if(name==='tournament-match'&&!tournamentQuiz)return go('tournaments');if(name==='profile'&&!sessionUser){openAuth();toast('برای مشاهده پروفایل وارد حساب شو.');return}const targetPage=document.querySelector('.page[data-page="'+name+'"]');if(!targetPage){toast('صفحه موردنظر پیدا نشد: '+name);return}document.querySelectorAll('.page').forEach(p=>{p.classList.toggle('active',p===targetPage);p.classList.remove('beyto-page-enter')});targetPage.classList.add('beyto-page-enter');document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===(name==='duel-match'?'duel':name)));window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});if(name==='duel-match'&&duelActive&&duelActive.status!=='finished'&&!duelResultWasSeen(duelActive.id))duelPaintCurrent(duelActive);if(name==='frames'){renderStore();refreshRemoteProfile().then(()=>{renderStore();if($('frameStoreBalance'))$('frameStoreBalance').textContent=fmt(getPlayer()?.coins??remoteProfile?.coins??0)})}if(name==='profile'){renderProfile();refreshRemoteProfile().then(()=>refreshVip()).then(()=>renderProfile())}if(name==='friends')renderFriends();if(name==='duel')duelRefreshAll();if(name==='rank'){startBeytoRankLiveUpdates();if(weeklyNeedsRefresh||weeklyRowsWeek!==weeklyStartDate()||!weeklyRows.length)refreshWeeklyLeaderboard()}else if(typeof beytoRankLiveTimer!=='undefined'&&beytoRankLiveTimer){clearInterval(beytoRankLiveTimer);beytoRankLiveTimer=null;}if(name==='guide')filterGuide();if(name==='friends'){}if(name==='tournaments'){renderTournaments();updateTournamentVip();refreshVip().then(updateTournamentVip)}if(name==='store'){renderStore();refreshRemoteProfile().then(()=>loadPoemGiftFriends())}if(name==='duel'){refreshRemoteProfile().then(()=>{loadPoemGiftFriends();loadPoemCardGifts()})}if(name==='road'){renderRoadMap();renderPoetHallAccess()}}
 let authReturnTo='home';function openAuth(){openAuthMode('login','home')}function openAuthMode(mode,returnTo){authMode=mode==='register'?'register':'login';if(returnTo)authReturnTo=returnTo;updateAuthMode();openModal('authModal');document.body.classList.add('auth-page-open');history.replaceState(null,'',location.pathname+location.search+(authMode==='register'?'#register':'#login'));setTimeout(()=>{const first=authMode==='register'?'displayName':'username';$(first)?.focus({preventScroll:true})},120)}function cancelAuthPage(){closeModal('authModal');document.body.classList.remove('auth-page-open');authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go('home')}function toggleAuthMode(){authMode=authMode==='login'?'register':'login';updateAuthMode();history.replaceState(null,'',location.pathname+location.search+(authMode==='register'?'#register':'#login'))}function updateAuthMode(){$('authTitle').textContent=authMode==='login'?'ورود به بیتو':'ساخت حساب بیتو';$('authDesc').textContent=authMode==='login'?'نام کاربری و رمز عبور خود را وارد کن.':'اطلاعات حساب جدیدت را وارد کن.';$('registerFields').classList.toggle('hidden',authMode!=='register');$('authSubmit').textContent=authMode==='login'?'ورود':'ثبت نام';$('authSwitch').textContent=authMode==='login'?'حساب نداری؟ ثبت نام کن':'حساب داری؟ وارد شو';$('userPassword').autocomplete=authMode==='login'?'current-password':'new-password'}
-async function submitAuth(){const username=$('username').value.trim().replace(/^@/,'').toLowerCase(),password=$('userPassword').value,payload={action:authMode,username,password};if(authMode==='register')payload.display_name=$('displayName').value.trim();if(!/^[a-z0-9_.-]{3,24}$/.test(username))return toast('نام کاربری باید ۳ تا ۲۴ نویسه انگلیسی، عدد یا علامت مجاز باشد.');if(password.length<8||password.length>128)return toast('رمز عبور باید حداقل ۸ و حداکثر ۱۲۸ نویسه باشد.');if(authMode==='register'&&(payload.display_name.length<2||payload.display_name.length>30))return toast('نام نمایشی باید ۲ تا ۳۰ نویسه باشد.');$('authSubmit').disabled=true;$('authSubmit').textContent=authMode==='register'?'در حال ساخت حساب…':'در حال ورود…';try{const d=await api(AUTH_API,payload);const s=d.session||d.data?.session||d.data||d;if(!s.access_token){if(authMode==='register'&&(d.user||d.data?.user)){throw Error('حساب ساخته شده، اما سرور توکن ورود برنگرداند. تنظیمات user-auth را بررسی کن؛ ثبت نام باید session/access_token برگرداند.')}throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.')}if(!s.refresh_token){throw Error('سرور نشست ماندگار برنگرداند؛ برای ماندن در حساب پس از رفرش، پاسخ user-auth باید refresh_token داشته باشد.')}authGeneration++;localStorage.setItem(REFRESH_KEY,s.refresh_token);localStorage.setItem(TOKEN_KEY,s.access_token);accessToken=s.access_token;sessionUser=d.user||d.data?.user||s.user||{id:s.user_id||s.id,username};if(!sessionUser.id)throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.');sessionUser.username=sessionUser.username||sessionUser.user_metadata?.username||username;sessionUser.display_name=sessionUser.display_name||sessionUser.user_metadata?.display_name||payload.display_name||username;localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username,display_name:sessionUser.display_name,user_metadata:sessionUser.user_metadata||{}}));scheduleTokenRefresh();closeModal('authModal');document.body.classList.remove('auth-page-open');getPlayer();await refreshRemoteProfile();await refreshVip();updateNav();renderRanks();toast(authMode==='register'?'حساب ساخته شد و وارد شدی.':'با موفقیت وارد شدی.');renderProfile();const destination=authReturnTo||'home';authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go(destination);setTimeout(()=>window.showStoreDeliveryWelcome?.(),450)}catch(e){console.error('Shersho auth error:',e);toast(e.message||'ورود یا ثبت نام انجام نشد.')}finally{$('authSubmit').disabled=false;updateAuthMode()}}
+async function submitAuth(){const username=$('username').value.trim().replace(/^@/,'').toLowerCase(),password=$('userPassword').value,payload={action:authMode,username,password};if(authMode==='register')payload.display_name=$('displayName').value.trim();if(!/^[a-z0-9_.-]{3,24}$/.test(username))return toast('نام کاربری باید ۳ تا ۲۴ نویسه انگلیسی، عدد یا علامت مجاز باشد.');if(password.length<8||password.length>128)return toast('رمز عبور باید حداقل ۸ و حداکثر ۱۲۸ نویسه باشد.');if(authMode==='register'&&(payload.display_name.length<2||payload.display_name.length>30))return toast('نام نمایشی باید ۲ تا ۳۰ نویسه باشد.');$('authSubmit').disabled=true;$('authSubmit').textContent=authMode==='register'?'در حال ساخت حساب…':'در حال ورود…';try{const d=await api(AUTH_API,payload);const s=d.session||d.data?.session||d.data||d;if(!s.access_token){if(authMode==='register'&&(d.user||d.data?.user)){throw Error('حساب ساخته شده، اما سرور توکن ورود برنگرداند. تنظیمات user-auth را بررسی کن؛ ثبت نام باید session/access_token برگرداند.')}throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.')}if(!s.refresh_token){throw Error('سرور نشست ماندگار برنگرداند؛ برای ماندن در حساب پس از رفرش، پاسخ user-auth باید refresh_token داشته باشد.')}authGeneration++;localStorage.setItem(REFRESH_KEY,s.refresh_token);localStorage.setItem(TOKEN_KEY,s.access_token);accessToken=s.access_token;sessionUser=d.user||d.data?.user||s.user||{id:s.user_id||s.id,username};if(!sessionUser.id)throw Error('ورود انجام نشد. لطفاً دوباره تلاش کن.');sessionUser.username=sessionUser.username||sessionUser.user_metadata?.username||username;sessionUser.display_name=sessionUser.display_name||sessionUser.user_metadata?.display_name||payload.display_name||username;localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username,display_name:sessionUser.display_name,user_metadata:sessionUser.user_metadata||{}}));scheduleTokenRefresh();closeModal('authModal');document.body.classList.remove('auth-page-open');getPlayer();await refreshRemoteProfile();await refreshVip();updateNav();renderRanks();toast(authMode==='register'?'حساب ساخته شد و وارد شدی.':'با موفقیت وارد شدی.');renderProfile();const destination=authReturnTo||'home';authReturnTo='home';history.replaceState(null,'',location.pathname+location.search);go(destination);if(authMode==='register')window.beytoStartWelcomeTour?.(true);setTimeout(()=>window.showStoreDeliveryWelcome?.(),450)}catch(e){console.error('Shersho auth error:',e);toast(e.message||'ورود یا ثبت نام انجام نشد.')}finally{$('authSubmit').disabled=false;updateAuthMode()}}
 function cacheSessionUser(){if(!sessionUser||!sessionUser.id)return;try{localStorage.setItem('beyto_session_user',JSON.stringify({id:sessionUser.id,username:sessionUser.username||'',display_name:sessionUser.display_name||'',user_metadata:sessionUser.user_metadata||{}}))}catch(e){console.warn('ذخیره اطلاعات نمایشی نشست انجام نشد:',e)}}
 function readCachedSessionUser(){try{const u=JSON.parse(localStorage.getItem('beyto_session_user')||'null');return u&&u.id?u:null}catch{return null}}
 let authGeneration=0;
@@ -3996,4 +3996,137 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&activeOverlay)closeOverlay(activeOverlay)});
 })();
 </script>
+
+<style id="beyto-welcome-tour-style">
+#beytoWelcomeTour{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(4,5,17,.88);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);direction:rtl}
+#beytoWelcomeTour.is-open{display:flex;animation:byTourFade .28s ease both}
+#beytoWelcomeTour .by-tour-panel{position:relative;width:min(760px,100%);max-height:min(92dvh,850px);overflow:auto;border:1px solid #d6b66a55;border-radius:28px;background:radial-gradient(ellipse at 50% 0%,#6b4c2638,transparent 55%),linear-gradient(145deg,#17172a,#0b1020 70%,#171126);color:#fff;box-shadow:0 30px 110px #000c,0 0 55px #d6a84b18;padding:clamp(18px,4vw,32px)}
+#beytoWelcomeTour .by-tour-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+#beytoWelcomeTour .by-tour-brand{color:#f5d58b;font-weight:900;letter-spacing:1px}
+#beytoWelcomeTour .by-tour-tools{display:flex;gap:8px;align-items:center}
+#beytoWelcomeTour .by-tour-tool{border:1px solid #ffffff25;background:#ffffff0b;color:#f8e9c5;border-radius:12px;padding:8px 11px;font:700 12px Estedad,sans-serif}
+#beytoWelcomeTour .by-tour-stage{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:20px;align-items:center;min-height:260px}
+#beytoWelcomeTour .by-tour-portrait{position:relative;min-height:245px;display:grid;place-items:center;overflow:hidden;border:1px solid #d6b66a2b;border-radius:22px;background:radial-gradient(circle at 50% 44%,#a8793b28,transparent 56%),linear-gradient(145deg,#172238,#101322)}
+#beytoWelcomeTour .by-tour-portrait:before,#beytoWelcomeTour .by-tour-portrait:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #e8c87935;border-radius:50%;animation:byTourOrbit 18s linear infinite}
+#beytoWelcomeTour .by-tour-portrait:after{width:225px;height:225px;border-style:dashed;animation-direction:reverse;animation-duration:28s}
+#beytoWelcomeTour .by-tour-poet{position:relative;z-index:1;width:min(210px,80%);filter:drop-shadow(0 14px 22px #0009);animation:byTourFloat 4s ease-in-out infinite}
+#beytoWelcomeTour .by-tour-poet .robe{fill:#263c52;stroke:#d5b36c;stroke-width:2}
+#beytoWelcomeTour .by-tour-poet .skin{fill:#d7a77b}
+#beytoWelcomeTour .by-tour-poet .hair{fill:#e2ded1}
+#beytoWelcomeTour .by-tour-poet .ink{fill:#172033}
+#beytoWelcomeTour .by-tour-poet .gold{fill:#e8c879}
+#beytoWelcomeTour .by-tour-copy{padding:10px 0}
+#beytoWelcomeTour .by-tour-kicker{color:#e8c879;font-size:12px;font-weight:900;margin-bottom:8px}
+#beytoWelcomeTour h2{font-size:clamp(24px,4vw,34px);line-height:1.6;margin:0 0 10px;color:#fff}
+#beytoWelcomeTour .by-tour-text{font-size:14px;line-height:2.2;color:#d0d5e1;margin:0}
+#beytoWelcomeTour .by-tour-tip{margin-top:14px;padding:11px 13px;border:1px solid #e8c87935;border-radius:14px;background:#d6a84b0c;color:#f6dfaa;font-size:12px;line-height:2}
+#beytoWelcomeTour .by-tour-progress{height:5px;border-radius:99px;background:#ffffff16;overflow:hidden;margin:22px 0 13px}
+#beytoWelcomeTour .by-tour-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#c59b4b,#f5df9a);transition:width .3s}
+#beytoWelcomeTour .by-tour-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#beytoWelcomeTour .by-tour-count{font-size:12px;color:#b9c1d0}
+#beytoWelcomeTour .by-tour-actions{display:flex;gap:9px;flex-wrap:wrap}
+#beytoWelcomeTour .by-tour-btn{border:1px solid #ffffff20;border-radius:13px;padding:11px 18px;font:900 13px Estedad,sans-serif;cursor:pointer;color:#fff;background:#ffffff0b}
+#beytoWelcomeTour .by-tour-btn.primary{background:linear-gradient(110deg,#b8893d,#f0d48a);color:#171321;border:0;box-shadow:0 8px 24px #d6a84b25}
+#beytoWelcomeTour .by-tour-btn.skip{color:#c6cbd6}
+#beytoWelcomeTour .by-tour-lock{font-size:11px;color:#f0d48a;margin-top:12px}
+@keyframes byTourFade{from{opacity:0}to{opacity:1}}
+@keyframes byTourFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes byTourOrbit{to{transform:rotate(360deg)}}
+@media(max-width:580px){#beytoWelcomeTour{padding:8px}#beytoWelcomeTour .by-tour-panel{padding:16px;border-radius:21px;max-height:96dvh}#beytoWelcomeTour .by-tour-stage{grid-template-columns:1fr;gap:12px}#beytoWelcomeTour .by-tour-portrait{min-height:165px}#beytoWelcomeTour .by-tour-poet{width:145px}#beytoWelcomeTour .by-tour-portrait:before{width:135px;height:135px}#beytoWelcomeTour .by-tour-portrait:after{width:155px;height:155px}#beytoWelcomeTour .by-tour-copy{padding:0}#beytoWelcomeTour h2{font-size:23px;margin-bottom:4px}#beytoWelcomeTour .by-tour-text{font-size:12px;line-height:2}#beytoWelcomeTour .by-tour-tip{font-size:11px;margin-top:8px;padding:8px 10px}#beytoWelcomeTour .by-tour-progress{margin:14px 0 10px}}
+@media(prefers-reduced-motion:reduce){#beytoWelcomeTour *,#beytoWelcomeTour *:before,#beytoWelcomeTour *:after{animation:none!important;transition:none!important}}
+</style>
+<div id="beytoWelcomeTour" aria-hidden="true">
+ <section class="by-tour-panel" role="dialog" aria-modal="true" aria-labelledby="byTourTitle">
+  <div class="by-tour-top"><span class="by-tour-brand">بیتو · راهنمای شاعرانه</span><div class="by-tour-tools"><button class="by-tour-tool" id="byTourMusic" type="button">♫ موسیقی روشن</button></div></div>
+  <div class="by-tour-stage">
+   <div class="by-tour-portrait" aria-label="تصویر گرافیکی فردوسی">
+    <svg class="by-tour-poet" viewBox="0 0 220 260" role="img" aria-label="فردوسی، شاعر شاهنامه">
+     <ellipse cx="110" cy="244" rx="74" ry="9" fill="#0008"/>
+     <path class="robe" d="M37 239 Q42 174 72 153 L88 143 L132 143 L150 153 Q181 177 184 239Z"/>
+     <path fill="#d9c18b" d="M87 146 L110 181 L133 146 L124 138 L96 138Z"/>
+     <path class="skin" d="M79 67 Q80 29 111 27 Q143 29 143 69 L139 119 Q132 148 111 151 Q89 148 82 119Z"/>
+     <path class="hair" d="M79 72 Q62 43 83 21 Q109 -1 137 20 Q158 37 143 76 L136 56 Q126 40 111 43 Q91 42 83 60Z"/>
+     <path class="hair" d="M83 94 Q72 102 77 131 Q79 150 98 164 L109 144 L99 128 Q92 116 96 94Z"/>
+     <path class="hair" d="M139 92 Q151 106 145 133 Q140 151 123 164 L111 144 L124 127 Q131 112 127 94Z"/>
+     <path class="hair" d="M88 89 Q93 82 101 89 Q108 94 111 106 Q114 92 123 88 Q132 85 137 92 Q135 117 124 126 Q116 135 111 136 Q102 132 95 122 Q88 111 88 89Z"/>
+     <path class="ink" d="M91 80 Q101 75 107 81 L104 85 L92 85Z M115 81 Q124 75 133 81 L132 85 L117 85Z"/>
+     <path fill="none" stroke="#513d32" stroke-width="2" d="M99 100 Q110 105 121 100"/>
+     <path class="gold" d="M65 177 Q110 194 155 177 L148 239 L72 239Z" opacity=".22"/>
+     <path fill="#f3e7c9" stroke="#d6b66a" stroke-width="2" d="M135 179 Q165 164 174 185 L170 220 Q153 228 136 211Z"/>
+     <path fill="#7a552d" d="M140 185 L168 185 L165 215 L140 211Z"/>
+     <path class="gold" d="M143 190 L162 190 L160 194 L143 194Z M143 199 L162 199 L160 203 L143 203Z"/>
+     <path fill="none" stroke="#e8c879" stroke-width="3" d="M72 157 Q110 177 148 157"/>
+     <circle cx="110" cy="18" r="4" class="gold"/>
+    </svg>
+   </div>
+   <div class="by-tour-copy"><div class="by-tour-kicker" id="byTourKicker">به نام خداوند جان و خرد</div><h2 id="byTourTitle">به جهان بیتو خوش آمدی!</h2><p class="by-tour-text" id="byTourText"></p><div class="by-tour-tip" id="byTourTip"></div></div>
+  </div>
+  <div class="by-tour-progress"><span id="byTourProgress"></span></div>
+  <div class="by-tour-footer"><span class="by-tour-count" id="byTourCount"></span><div class="by-tour-actions"><button class="by-tour-btn skip" id="byTourSkip" type="button">رد کردن راهنما</button><button class="by-tour-btn primary" id="byTourNext" type="button">شروع آشنایی ←</button></div></div>
+  <div class="by-tour-lock" id="byTourLock"></div>
+ </section>
+</div>
+<script id="beyto-welcome-tour-controller">
+(function(){
+ const root=document.getElementById('beytoWelcomeTour');
+ if(!root||root.dataset.ready)return;root.dataset.ready='1';
+ const $t=id=>document.getElementById(id);
+ const KEY='beyto_welcome_tour_v1_';
+ const steps=[
+  {page:'home',kicker:'فردوسی · خوش آمدگویی',title:'به جهان بیتو خوش آمدی!',text:'من فردوسی‌ام؛ در این سفر کوتاه، همراهت می‌شوم تا بخش‌های بیتو را بشناسی، بازی‌ها را یاد بگیری و راه دریافت جایزه‌ها را پیدا کنی.',tip:'در پایان، هر زمان خواستی می‌توانی از دکمهٔ «راهنمای بیتو» این آموزش را دوباره ببینی.'},
+  {page:'start',kicker:'۱ · ورود به میدان',title:'از اینجا بازی را آغاز کن',text:'در صفحهٔ شروع، شیوه و تنظیمات بازی را انتخاب می‌کنی. بازی اصلی برای کامل‌کردن بیت‌ها و سنجیدن دانسته‌های ادبی توست.',tip:'قبل از شروع، تعداد پرسش‌ها و حالت بازی را با دقت انتخاب کن.'},
+  {page:'solo',kicker:'۲ · بازی اصلی',title:'بیت را کامل کن',text:'در هر پرسش، جای خالی شعر را با واژهٔ درست پر کن. پاسخ را ثبت کن؛ پاسخ درست امتیاز می‌آورد و روند بازی، نتیجه‌ات را نشان می‌دهد.',tip:'اگر پاسخ را نمی‌دانی، از گزینه‌های همان صفحه و راهنمای داخل بازی استفاده کن.'},
+  {page:'duel',kicker:'۳ · دوئل شاعران',title:'با دوستت رقابت کن',text:'در دوئل شاعران می‌توانی دوستت را با نام کاربری پیدا کنی و برای رقابت دعوت بفرستی. وضعیت دعوت و مسابقه را از همین بخش دنبال کن.',tip:'برای بازی آنلاین، هر دو بازیکن باید با حساب خود وارد بیتو شده باشند.'},
+  {page:'road',kicker:'۴ · جادهٔ شعر',title:'قدم‌به‌قدم پیش برو',text:'در جادهٔ شعر، مسیرها و مکان‌ها به‌ترتیب باز می‌شوند. شعرها را حل کن تا قلمت در مسیر پیش برود؛ قوانین زمان و تلاش هر مرحله را پیش از شروع بخوان.',tip:'پیشرفت جاده در همین مرورگر ذخیره می‌شود؛ از راهنمای داخل هر مرحله هم کمک بگیر.'},
+  {page:'friends',kicker:'۵ · دورهمی',title:'شعرخوانی گروهی',text:'در دورهمی می‌توانی نام شرکت‌کنندگان را وارد کنی، تعداد پرسش و زمان هر نوبت را تنظیم کنی و دستگاه را بین بازیکنان بچرخانی.',tip:'ظرفیت و بعضی تنظیمات بیشتر به نوع دسترسی حساب و امکانات فعال وابسته است.'},
+  {page:'tournaments',kicker:'۶ · تورنمنت',title:'در رقابت حذفی شرکت کن',text:'در تورنمنت‌ها مسابقه‌ها و مراحل حذفی را دنبال کن. قوانین ورود، زمان‌بندی و شرایط هر رقابت را در همان صفحه بررسی کن.',tip:'پیش از ورود، شرایط نمایش‌داده‌شده در صفحهٔ تورنمنت را بخوان.'},
+  {page:'guide',kicker:'۷ · کدهای جایزه',title:'جایزه‌های مناسبتی را از دست نده',text:'بیتو ممکن است در مناسبت‌ها و رویدادهای مختلف، کد جایزه منتشر کند. کد را فقط از اطلاعیه‌ها و کانال‌های رسمی فروشگاه یا بیتو بردار و در بخش مخصوص کد جایزه وارد کن؛ سپس پیام نتیجه را بررسی کن.',tip:'هر کد می‌تواند تاریخ اعتبار، محدودیت استفاده یا نوع جایزهٔ مخصوص خودش را داشته باشد؛ کد منقضی یا مصرف‌شده پذیرفته نمی‌شود.'},
+  {page:'store',kicker:'۸ · فروشگاه اینترنتی',title:'چطور حساب را شارژ کنی؟',text:'برای خرید بسته‌های سکه یا اشتراک VIP، از فروشگاه اینترنتی بیتو وارد شو، بسته را انتخاب کن و نام کاربری بیتو را دقیق وارد کن. سفارش را طبق راهنمای فروشگاه ثبت و پیگیری کن.',tip:'طبق پیام فروشگاه، پس از خرید از حساب بیتو خارج شو و دوباره وارد شو تا خرید به حسابت واریز شود.'},
+  {page:'frames',kicker:'۹ · قاب‌های پروفایل',title:'ظاهر پروفایلت را بساز',text:'در بخش قاب‌ها، قاب دلخواهت را ببین و در صورت داشتن سکهٔ کافی آن را بخر. قاب‌های خریداری‌شده را می‌توانی از همین بخش برای پروفایلت فعال کنی.',tip:'پیش از خرید، قیمت قاب و موجودی سکه را بررسی کن.'},
+  {page:'profile',kicker:'۱۰ · حساب و VIP',title:'حساب کاربری و اشتراک',text:'در پروفایل، اطلاعات حساب، وضعیت اشتراک و امکانات مرتبط را بررسی کن. اطلاعات ورودت را محرمانه نگه دار و فقط از مسیرهای رسمی برای خرید یا پشتیبانی استفاده کن.',tip:'اگر خرید یا وضعیت VIP نمایش داده نشد، یک‌بار خارج شو و دوباره وارد حساب شو.'},
+  {page:'rank',kicker:'۱۱ · لیگ هفتگی',title:'نامت را در تالار قهرمانان ثبت کن',text:'در لیگ هفتگی، رتبه و امتیاز بازیکنان را دنبال کن. با بازی‌کردن و ثبت امتیاز در حساب خودت می‌توانی جایگاهت را بهتر کنی.',tip:'برای ثبت آنلاین امتیاز و نمایش رتبهٔ شخصی، باید وارد حساب بیتو باشی.'},
+  {page:'home',kicker:'پایان سفر · آغاز ماجراجویی',title:'اکنون آماده‌ای، قهرمان!',text:'حالا با بخش‌های مهم بیتو آشنا شدی. هر زمان خواستی، از دکمهٔ راهنمای بیتو در صفحهٔ اصلی دوباره این آموزش را اجرا کن.',tip:'موفق باشی؛ بگذار هر بیت، آغاز یک رقابت تازه باشد.'}
+ ];
+ let index=0,mandatory=false,audioCtx=null,musicTimer=null,musicOn=true;
+ function accountKey(){return sessionUser&&sessionUser.id?KEY+String(sessionUser.id):null}
+ function setMusic(on){musicOn=!!on;$t('byTourMusic').textContent=musicOn?'♫ موسیقی روشن':'♫ موسیقی خاموش';if(musicOn)startMusic();else stopMusic()}
+ function startMusic(){
+  if(!musicOn||musicTimer)return;
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();audioCtx.resume?.();const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let n=0;
+   const play=()=>{if(!audioCtx||audioCtx.state==='closed'||!musicOn)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();osc.type='sine';osc.frequency.value=notes[n++%notes.length];filter.type='lowpass';filter.frequency.value=900;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.12);gain.gain.exponentialRampToValueAtTime(.0001,now+1.15);osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.2)};
+   play();musicTimer=setInterval(play,1150);
+  }catch(e){console.warn('موسیقی راهنما در این مرورگر در دسترس نیست:',e)}
+ }
+ function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(audioCtx&&audioCtx.state!=='closed')audioCtx.suspend?.()}
+ function render(){
+  const s=steps[index];$t('byTourKicker').textContent=s.kicker;$t('byTourTitle').textContent=s.title;$t('byTourText').textContent=s.text;$t('byTourTip').textContent=s.tip;
+  $t('byTourCount').textContent='مرحلهٔ '+(index+1).toLocaleString('fa-IR')+' از '+steps.length.toLocaleString('fa-IR');
+  $t('byTourProgress').style.width=((index+1)/steps.length*100)+'%';
+  $t('byTourNext').textContent=index===0?'شروع آشنایی ←':index===steps.length-1?'پایان راهنما ✓':'مرحلهٔ بعد ←';
+  $t('byTourSkip').style.display=mandatory?'none':'inline-block';
+  $t('byTourLock').textContent=mandatory?'این آموزش برای حساب تازه‌ساخته‌شده است؛ برای فعال‌شدن بیتو، تا پایان همراه فردوسی بمان.':'می‌توانی هر زمان خواستی این راهنمای اختیاری را رد کنی.';
+  if(s.page&&sessionUser){try{go(s.page)}catch(e){console.warn('رفتن به بخش راهنما:',e)}}
+ }
+ function open(forceMandatory){
+  mandatory=!!forceMandatory;index=0;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();if(musicOn)startMusic();
+ }
+ function close(completed){
+  root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';
+  stopMusic();
+  if(completed&&mandatory){const k=accountKey();if(k)try{localStorage.setItem(k,'completed')}catch(e){}}
+  if(!completed&&mandatory){const k=accountKey();if(k)try{localStorage.setItem(k,'started')}catch(e){}}
+  if(!completed&&!mandatory&&sessionUser){const k=accountKey();if(k)try{localStorage.setItem(k,'manual_skipped')}catch(e){}}
+  if(typeof go==='function')go('home');
+ }
+ window.beytoStartWelcomeTour=function(force){if(!sessionUser){openAuthMode('login','home');toast('برای مشاهدهٔ راهنمای شخصی بیتو، ابتدا وارد حساب شو.');return}const k=accountKey();if(force&&k)localStorage.setItem(k,'started');open(!!force)};
+ window.beytoResumeWelcomeTour=function(){const k=accountKey();if(k&&localStorage.getItem(k)==='started')open(true)};
+ $t('byTourNext').addEventListener('click',()=>{if(index<steps.length-1){index++;render()}else close(true)});
+ $t('byTourSkip').addEventListener('click',()=>{if(!mandatory)close(false)});
+ $t('byTourMusic').addEventListener('click',()=>setMusic(!musicOn));
+ root.addEventListener('click',e=>{if(e.target===root&&!mandatory)close(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open')&&!mandatory)close(false)});
+ window.addEventListener('load',()=>setTimeout(()=>{if(sessionUser)window.beytoResumeWelcomeTour()},900));
+})();
+</script>
+
 </body></html>
