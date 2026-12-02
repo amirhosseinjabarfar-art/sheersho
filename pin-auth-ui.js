@@ -40,13 +40,13 @@ function showCode(pin){
 if(isGame){
  const input=$('userPassword'),field=input.closest('.field');field.querySelector('label').textContent='کد اختصاصی ۴ رقمی';
  const boxes=makePinBoxes(input,field);
- const legacy=document.createElement('button');legacy.type='button';legacy.textContent='حساب قدیمی دارم؟ ورود با رمز قبلی';legacy.className='ghost';legacy.style.cssText='display:block;margin:10px auto;color:#a5f3fc;font-size:13px';
+ const legacy=document.createElement('button');legacy.type='button';legacy.textContent='کد ۴ رقمی را فراموش کردی؟ ورود با رمز قبلی';legacy.className='ghost';legacy.style.cssText='display:block;margin:10px auto;color:#a5f3fc;font-size:13px';
  $('authSwitch').insertAdjacentElement('afterend',legacy);
  const original=window.submitAuth;
  let legacyMode=false;
  function syncMode(){const reg=authMode==='register';field.style.display=reg?'none':'';if(boxes?.wrap)boxes.wrap.style.display=reg?'none':'';input.value='';if(boxes?.wrap)[...boxes.wrap.children].forEach(x=>x.value='');legacy.style.display=reg?'none':'';$('authDesc').textContent=reg?'نام کاربری و نام نمایشی را وارد کن؛ سیستم کد اختصاصی‌ات را می‌سازد.':'ابتدا نام کاربری را وارد کن، سپس کد ۴ رقمی اختصاصی را بزن.';if(!legacyMode){const label=field.querySelector('label');if(label)label.textContent='کد اختصاصی ۴ رقمی'}}
  const oldUpdate=window.updateAuthMode;window.updateAuthMode=function(){oldUpdate?.();legacyMode=false;syncMode()};
- legacy.onclick=()=>{legacyMode=true;field.style.display='';boxes.wrap.style.display='none';input.type='password';input.hidden=false;input.style.display='block';input.placeholder='رمز عبور قبلی';field.querySelector('label').textContent='رمز عبور قدیمی';$('authDesc').textContent='فقط برای حساب‌های قدیمی که هنوز کد اختصاصی ندارند.';$('authSubmit').textContent='ورود و ساخت کد اختصاصی'};
+ legacy.onclick=()=>{legacyMode=true;field.style.display='';boxes.wrap.style.display='none';input.type='password';input.hidden=false;input.style.display='block';input.placeholder='رمز عبور قبلی';field.querySelector('label').textContent='رمز عبور قدیمی';$('authDesc').textContent='اگر کد ۴ رقمی را فراموش کرده‌ای، با رمز قبلی حسابت وارد شو تا کد جدید بسازی.';$('authSubmit').textContent='ورود و ساخت کد اختصاصی'};
  window.submitAuth=async function(){
   const username=$('username').value.trim().replace(/^@/,'').toLowerCase();
   if(!/^[a-z0-9_.-]{3,24}$/.test(username))return toast('نام کاربری معتبر نیست.');
@@ -54,7 +54,7 @@ if(isGame){
   try{
    if(legacyMode){
     await original();
-    if(accessToken&&sessionUser?.id){const d=await request('set_pin',{},accessToken);showCode(d.pin);legacyMode=false;input.type='hidden';syncMode();renderProfile?.()}
+    if(accessToken&&sessionUser?.id){const d=await request('set_pin',{rotate:true},accessToken);showCode(d.pin);legacyMode=false;input.type='hidden';syncMode();renderProfile?.()}
     return;
    }
    let d;
