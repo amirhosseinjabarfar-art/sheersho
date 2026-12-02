@@ -4032,12 +4032,29 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
 @keyframes byTourFade{from{opacity:0}to{opacity:1}}
 @keyframes byTourFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes byTourOrbit{to{transform:rotate(360deg)}}
+#beytoWelcomeTour.by-tour-guided{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;align-items:flex-end;justify-content:flex-start;padding:14px}
+#beytoWelcomeTour.by-tour-guided .by-tour-panel{pointer-events:auto;width:min(460px,calc(100vw - 28px));max-height:44dvh;overflow:auto;padding:16px 18px;border-radius:20px;background:linear-gradient(145deg,#111827f2,#090d19f5);box-shadow:0 12px 45px #0009}
+#beytoWelcomeTour.by-tour-guided .by-tour-stage{display:block;min-height:0}
+#beytoWelcomeTour.by-tour-guided .by-tour-portrait{display:none}
+#beytoWelcomeTour.by-tour-guided .by-tour-copy{padding:0}
+#beytoWelcomeTour.by-tour-guided .by-tour-progress{margin:12px 0 8px}
+#beytoWelcomeTour.by-tour-guided .by-tour-lock{display:none}
+#beytoWelcomeTour.by-tour-guided .by-tour-skip{display:inline-block}
+.by-tour-target-highlight{position:relative!important;z-index:2147483598!important;outline:3px solid #f5cf70!important;outline-offset:5px!important;border-radius:14px!important;box-shadow:0 0 0 8px #f5cf7030,0 0 30px #f5cf7080!important;scroll-margin:120px}
+#byTourPointer{position:fixed;z-index:2147483599;display:none;pointer-events:none;color:#f5cf70;font:900 14px Estedad,sans-serif;text-shadow:0 2px 8px #000;filter:drop-shadow(0 3px 8px #000);animation:byTourPointPulse .8s ease-in-out infinite alternate}
+#byTourPointer span{display:inline-block;padding:7px 11px;border:1px solid #f5cf70;border-radius:12px;background:#101827ed}
+@keyframes byTourPointPulse{to{transform:translateY(-7px) scale(1.04)}}
+#beytoWelcomeTour:not(.by-tour-intro) .by-tour-portrait{display:none}
+#beytoWelcomeTour.by-tour-intro .by-tour-portrait{display:grid}
+#beytoWelcomeTour.by-tour-intro .by-tour-panel{max-height:min(92dvh,850px)}
+#beytoWelcomeTour .by-tour-mouth{transform-box:fill-box;transform-origin:center;animation:byTourTalk .24s ease-in-out infinite alternate}
+@keyframes byTourTalk{from{transform:scaleY(.25)}to{transform:scaleY(1.25)}}
 @media(max-width:580px){#beytoWelcomeTour{padding:8px}#beytoWelcomeTour .by-tour-panel{padding:16px;border-radius:21px;max-height:96dvh}#beytoWelcomeTour .by-tour-stage{grid-template-columns:1fr;gap:12px}#beytoWelcomeTour .by-tour-portrait{min-height:165px}#beytoWelcomeTour .by-tour-poet{width:145px}#beytoWelcomeTour .by-tour-portrait:before{width:135px;height:135px}#beytoWelcomeTour .by-tour-portrait:after{width:155px;height:155px}#beytoWelcomeTour .by-tour-copy{padding:0}#beytoWelcomeTour h2{font-size:23px;margin-bottom:4px}#beytoWelcomeTour .by-tour-text{font-size:12px;line-height:2}#beytoWelcomeTour .by-tour-tip{font-size:11px;margin-top:8px;padding:8px 10px}#beytoWelcomeTour .by-tour-progress{margin:14px 0 10px}}
 @media(prefers-reduced-motion:reduce){#beytoWelcomeTour *,#beytoWelcomeTour *:before,#beytoWelcomeTour *:after{animation:none!important;transition:none!important}}
 </style>
-<div id="beytoWelcomeTour" aria-hidden="true">
+<div id="beytoWelcomeTour" aria-hidden="true"><div id="byTourPointer"><span>← این بخش</span></div>
  <section class="by-tour-panel" role="dialog" aria-modal="true" aria-labelledby="byTourTitle">
-  <div class="by-tour-top"><span class="by-tour-brand">بیتو · راهنمای شاعرانه</span><div class="by-tour-tools"><button class="by-tour-tool" id="byTourMusic" type="button">♫ موسیقی روشن</button></div></div>
+  <div class="by-tour-top"><span class="by-tour-brand">بیتو · راهنمای شاعرانه</span><div class="by-tour-tools"><span class="by-tour-tool" aria-label="موسیقی راهنما فعال است">♫ موسیقی راهنما</span></div></div>
   <div class="by-tour-stage">
    <div class="by-tour-portrait" aria-label="تصویر گرافیکی فردوسی">
     <svg class="by-tour-poet" viewBox="0 0 220 260" role="img" aria-label="فردوسی، شاعر شاهنامه">
@@ -4050,7 +4067,7 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
      <path class="hair" d="M139 92 Q151 106 145 133 Q140 151 123 164 L111 144 L124 127 Q131 112 127 94Z"/>
      <path class="hair" d="M88 89 Q93 82 101 89 Q108 94 111 106 Q114 92 123 88 Q132 85 137 92 Q135 117 124 126 Q116 135 111 136 Q102 132 95 122 Q88 111 88 89Z"/>
      <path class="ink" d="M91 80 Q101 75 107 81 L104 85 L92 85Z M115 81 Q124 75 133 81 L132 85 L117 85Z"/>
-     <path fill="none" stroke="#513d32" stroke-width="2" d="M99 100 Q110 105 121 100"/>
+     <path fill="none" stroke="#513d32" stroke-width="2" d="M99 100 Q110 105 121 100"/><ellipse class="by-tour-mouth" cx="110" cy="113" rx="5" ry="2.2" fill="#713c37"/>
      <path class="gold" d="M65 177 Q110 194 155 177 L148 239 L72 239Z" opacity=".22"/>
      <path fill="#f3e7c9" stroke="#d6b66a" stroke-width="2" d="M135 179 Q165 164 174 185 L170 220 Q153 228 136 211Z"/>
      <path fill="#7a552d" d="M140 185 L168 185 L165 215 L140 211Z"/>
@@ -4087,9 +4104,9 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   {page:'rank',kicker:'۱۱ · لیگ هفتگی',title:'نامت را در تالار قهرمانان ثبت کن',text:'در لیگ هفتگی، رتبه و امتیاز بازیکنان را دنبال کن. با بازی‌کردن و ثبت امتیاز در حساب خودت می‌توانی جایگاهت را بهتر کنی.',tip:'برای ثبت آنلاین امتیاز و نمایش رتبهٔ شخصی، باید وارد حساب بیتو باشی.'},
   {page:'home',kicker:'پایان سفر · آغاز ماجراجویی',title:'اکنون آماده‌ای، قهرمان!',text:'حالا با بخش‌های مهم بیتو آشنا شدی. هر زمان خواستی، از دکمهٔ راهنمای بیتو در صفحهٔ اصلی دوباره این آموزش را اجرا کن.',tip:'موفق باشی؛ بگذار هر بیت، آغاز یک رقابت تازه باشد.'}
  ];
- let index=0,mandatory=false,audioCtx=null,musicTimer=null,musicOn=true;
+ let index=0,mandatory=false,audioCtx=null,musicTimer=null,musicOn=true,highlighted=null,guidePointer=null;
  function accountKey(){return sessionUser&&sessionUser.id?KEY+String(sessionUser.id):null}
- function setMusic(on){musicOn=!!on;$t('byTourMusic').textContent=musicOn?'♫ موسیقی روشن':'♫ موسیقی خاموش';if(musicOn)startMusic();else stopMusic()}
+ function setMusic(on){musicOn=true;startMusic()}
  function startMusic(){
   if(!musicOn||musicTimer)return;
   try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audioCtx=audioCtx||new AC();audioCtx.resume?.();const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];let n=0;
@@ -4105,14 +4122,18 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
   $t('byTourNext').textContent=index===0?'شروع آشنایی ←':index===steps.length-1?'پایان راهنما ✓':'مرحلهٔ بعد ←';
   $t('byTourSkip').style.display=mandatory?'none':'inline-block';
   $t('byTourLock').textContent=mandatory?'این آموزش برای حساب تازه‌ساخته‌شده است؛ برای فعال‌شدن بیتو، تا پایان همراه فردوسی بمان.':'می‌توانی هر زمان خواستی این راهنمای اختیاری را رد کنی.';
-  if(typeof closeBeytoStoreChooserV5==='function')closeBeytoStoreChooserV5();if(s.page&&sessionUser){try{go(s.page)}catch(e){console.warn('رفتن به بخش راهنما:',e)}}
+  if(typeof closeBeytoStoreChooserV5==='function')closeBeytoStoreChooserV5();
+  const intro=(index===0||index===steps.length-1);root.classList.toggle('by-tour-intro',intro);root.classList.toggle('by-tour-guided',!intro);
+  if(highlighted){highlighted.classList.remove('by-tour-target-highlight');highlighted=null}if(guidePointer)guidePointer.style.display='none';
+  if(s.page&&sessionUser){try{go(s.page)}catch(e){console.warn('رفتن به بخش راهنما:',e)}}
+  if(!intro){setTimeout(()=>{const page=document.querySelector('.page.active');if(!page)return;const candidates=[...page.querySelectorAll('button:not(:disabled),a,[role="button"],input,select')].filter(el=>el.getClientRects().length&&!el.closest('#beytoWelcomeTour'));const target=candidates[0]||page.querySelector('h1,h2,h3,.page-title')||page;highlighted=target;target.classList.add('by-tour-target-highlight');target.scrollIntoView({behavior:'smooth',block:'center'});if(guidePointer){const b=target.getBoundingClientRect();guidePointer.style.display='block';guidePointer.style.left=Math.max(8,Math.min(innerWidth-130,b.left+b.width/2-55))+'px';guidePointer.style.top=Math.max(8,b.top-52)+'px';}},380)}
  }
  function open(forceMandatory){
   mandatory=!!forceMandatory;index=0;root.classList.add('is-open');root.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';render();if(musicOn)startMusic();
  }
  function close(completed){
   root.classList.remove('is-open');root.setAttribute('aria-hidden','true');document.body.style.overflow='';
-  stopMusic();if(typeof closeBeytoStoreChooserV5==='function')closeBeytoStoreChooserV5();
+  stopMusic();musicOn=false;if(highlighted){highlighted.classList.remove('by-tour-target-highlight');highlighted=null}if(guidePointer)guidePointer.style.display='none';root.classList.remove('by-tour-guided','by-tour-intro');if(typeof closeBeytoStoreChooserV5==='function')closeBeytoStoreChooserV5();
   if(completed&&mandatory){const k=accountKey();if(k)try{localStorage.setItem(k,'completed')}catch(e){}}
   if(!completed&&mandatory){const k=accountKey();if(k)try{localStorage.setItem(k,'started')}catch(e){}}
   if(!completed&&!mandatory&&sessionUser){const k=accountKey();if(k)try{localStorage.setItem(k,'manual_skipped')}catch(e){}}
@@ -4122,7 +4143,7 @@ body.graphics-max .arena-card:hover{box-shadow:0 14px 32px #0005,0 0 22px color-
  window.beytoResumeWelcomeTour=function(){const k=accountKey();if(k&&localStorage.getItem(k)==='started')open(true)};
  $t('byTourNext').addEventListener('click',()=>{if(index<steps.length-1){index++;render()}else close(true)});
  $t('byTourSkip').addEventListener('click',()=>{if(!mandatory)close(false)});
- $t('byTourMusic').addEventListener('click',()=>setMusic(!musicOn));
+ guidePointer=$t('byTourPointer');
  root.addEventListener('click',e=>{if(e.target===root&&!mandatory)close(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('is-open')&&!mandatory)close(false)});
  window.addEventListener('load',()=>setTimeout(()=>{if(sessionUser)window.beytoResumeWelcomeTour()},900));
