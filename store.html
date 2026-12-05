@@ -120,6 +120,77 @@ p{line-height:1.95}
  *,*:before,*:after{scroll-behavior:auto!important}
 }
 
+
+/* ===== ARCADE READABILITY PASS: every screen, panel and control ===== */
+:where(main,section,article,aside,nav,header,footer,.page,.screen,.panel,.card,.box,.section,
+.modal,.drawer,.sheet,.dropdown,.popover,.menu,.tab-content,.profile,.settings,.admin,
+.dashboard,.shop,.product,.cart,.leaderboard,.game,.game-area,.game-panel,.result,
+.empty-state,.notice,.toast,.dialog,.popup,.content,.glass){
+  color:#f5f7ff;
+}
+:where(h1,h2,h3,h4,h5,h6,.title,.heading,.section-title,.section-head,.page-title,
+.card-title,.modal-title,.product-title,.name,.username,.stat-value){
+  color:#f7f8ff!important;
+  line-height:1.55;
+}
+:where(p,li,label,small,.description,.subtitle,.caption,.hint,.help,.meta,.muted,
+.stat-label,.product-description,.empty-text,.footer,.info,.detail){
+  color:#cbd2e8!important;
+  line-height:1.8;
+}
+:where(button,a,[role="button"],.btn,.tab,.navlinks button,.menu button){
+  text-decoration-thickness:from-font;
+  text-underline-offset:3px;
+  max-width:100%;
+}
+:where(button,.btn,[role="button"],.tab,.navlinks button){
+  min-height:38px;
+  overflow-wrap:anywhere;
+  white-space:normal;
+}
+:where(input,select,textarea){
+  color:#f7f8ff!important;
+  background-color:#0b1225!important;
+  border-color:#8b80d8!important;
+  caret-color:#d7ff67;
+}
+:where(input,select,textarea)::placeholder{color:#aeb8d3!important;opacity:1}
+:where(input,select,textarea):disabled{color:#aeb6ca!important;background:#151b2d!important}
+:where(button:disabled,.btn:disabled,[aria-disabled="true"]){
+  color:#b8bfd2!important;opacity:.72;
+}
+:where(table,thead,tbody,tr,th,td){border-color:#454d70}
+:where(th){color:#e9e7ff!important;background:#171d36!important}
+:where(td){color:#f0f2ff!important}
+:where(svg){max-width:100%;flex-shrink:0}
+:where(svg:not([fill="none"])){fill:currentColor}
+:where(svg [stroke]){stroke:currentColor}
+:where(.icon,.symbol,[class*="icon"],[class*="Icon"]){color:inherit}
+:where(.success,.correct,.positive,.status-success){color:#e6ff9c!important}
+:where(.error,.wrong,.danger-text,.status-error){color:#ffb5c7!important}
+:where(.warning,.pending,.status-warning){color:#ffe49a!important}
+:where(.gradient,.gradient *, .gradient-text,.text-gradient){
+  background-image:linear-gradient(100deg,#d7ff67,#b5aaff,#ff9bb5)!important;
+  -webkit-background-clip:text!important;background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+:where(.badge,.pill,.tag,.chip,.counter,.count,.label-chip){
+  color:#f2efff!important;border-color:#8a75ff88!important;
+}
+:where(.icon-button,.close,.close-btn,.back-button){
+  color:#f5f7ff!important;background-color:#171d36!important;
+  border:1px solid #8a75ff66!important;
+}
+:where(a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible){
+  outline:2px solid #d7ff67!important;outline-offset:3px;
+}
+@media(max-width:650px){
+  :where(h1,h2,h3,.title,.section-title,.page-title){overflow-wrap:anywhere}
+  :where(button,.btn,.tab){padding-inline:12px}
+  :where(.modal,.drawer,.sheet,.popup){max-width:calc(100vw - 20px)}
+}
+
 </style>
 </head>
 <body>
