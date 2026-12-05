@@ -4322,4 +4322,170 @@ body .by6-action:hover{border-color:#d7ff67!important}
  *,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
+
+<style id="beyto-shop-theme">
+/* BEYTO SHOP THEME — matched to beytooshop visual identity */
+@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&display=swap');
+:root{
+ --ink:#101820!important;--paper:#f4f1e8!important;--blue:#2458e8!important;
+ --blue2:#7895ff!important;--orange:#ff6138!important;--lime:#d8f36a!important;
+ --muted:#66717b!important;--line:#10182024!important;--white:#fff!important;
+ --bg:#f4f1e8!important;--panel:#fffdf7!important;--text:#101820!important;
+ --purple:#2458e8!important;--pink:#ff6138!important;--cyan:#d8f36a!important;
+ --gold:#ff6138!important;--green:#327d38!important;color-scheme:light!important;
+}
+html,body{background:#f4f1e8!important;color:#101820!important}
+body{
+ font-family:Estedad,sans-serif!important;font-weight:600!important;overflow-x:hidden!important;
+ background-image:none!important;
+}
+body:before{
+ content:""!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;
+ background-image:linear-gradient(#17202a08 1px,transparent 1px),linear-gradient(90deg,#17202a08 1px,transparent 1px)!important;
+ background-size:38px 38px!important;mask-image:linear-gradient(#000,transparent 80%)!important;
+}
+body,body *:not(svg):not(path):not(i[class*="fa"]):not(.material-icons){
+ font-family:Estedad,sans-serif!important;
+}
+body .topbar{
+ background:#f8f6f0ed!important;color:#101820!important;border:1px solid #101820!important;
+ border-bottom:1px solid #101820!important;box-shadow:5px 5px 0 #101820!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body .navlinks button,body .nav button,body .icon-nav-btn{
+ color:#46515b!important;background:transparent!important;border-color:transparent!important;
+}
+body .navlinks button:hover,body .navlinks button.active,body .nav button:hover{
+ color:#2458e8!important;border-color:#ff6138!important;box-shadow:none!important;
+}
+body .brand-symbol,body .nav-home-brand .brand-symbol{
+ background:#2458e8!important;color:#fff!important;border-color:#101820!important;
+ box-shadow:3px 3px 0 #ff6138!important;
+}
+body .btn,body button.btn,body .primary-btn,body .beyto-modal-primary{
+ background:#2458e8!important;color:#fff!important;border:1px solid #101820!important;
+ box-shadow:3px 3px 0 #101820!important;text-shadow:none!important;
+}
+body .btn:hover,body .primary-btn:hover,body .beyto-modal-primary:hover{
+ background:#ff6138!important;color:#fff!important;transform:translate(-2px,-2px)!important;
+ box-shadow:5px 5px 0 #101820!important;border-color:#101820!important;
+}
+body .btn.secondary,body .btn.ghost,body .ghost,body button.secondary,
+body .beyto-modal-secondary,body .icon-button,body .close,body .close-btn{
+ background:transparent!important;color:#101820!important;border:1px solid #101820!important;
+ box-shadow:none!important;
+}
+body .btn.secondary:hover,body .ghost:hover,body button.secondary:hover,
+body .beyto-modal-secondary:hover{background:#d8f36a!important;color:#101820!important}
+body .btn.danger,body .danger-btn{background:#ff6138!important;color:#fff!important;border:1px solid #101820!important;box-shadow:3px 3px 0 #101820!important}
+body .btn.cyan{background:#d8f36a!important;color:#101820!important;border:1px solid #101820!important;box-shadow:3px 3px 0 #101820!important}
+body .page,body main{color:#101820!important}
+body .arena-hero,body .duel-hero{
+ background:#2458e8!important;color:#fff!important;border:1px solid #101820!important;
+ box-shadow:10px 10px 0 #101820!important;
+}
+body .arena-hero h1,body .arena-hero h2,body .arena-hero p,
+body .duel-hero h1,body .duel-hero h2,body .duel-hero p{color:#fff!important}
+body .arena-hero .highlight,body .arena-hero .accent{color:#d8f36a!important}
+body .glass,body .content,body .panel,body .card,body .arena-card,
+body .feature,body .stat,body .price-card,body .frame-card,body .match,
+body .mode-card,body .game-mode-card,body .vip-banner,body .poet-hall-card,
+body .poet-hall-inner,body .road-season-banner,body .road-location-card,
+body .road-question,body .road-timer-box,body .answer,body .question-timer,
+body .guide-card,body .friend-card,body .graphics-tip-card,body .graphics-settings-card,
+body .support-panel,body .support-chat-panel,body .support-sidebar,
+body .by6-panel,body .by6-update-card,body .beyto-modal-card,
+body #soloSetup,body #gatherSetup,body #tournamentSetup,
+body .dashboard,body .review-card{
+ background:#fffdf7!important;background-image:none!important;color:#101820!important;
+ border:1px solid #101820!important;border-color:#101820!important;
+ box-shadow:6px 6px 0 #101820!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+body .arena-card:hover,body .feature:hover,body .price-card:hover,
+body .frame-card:hover,body .game-mode-card:hover,body .road-location-card:not(.locked):hover{
+ transform:translate(-3px,-4px)!important;border-color:#101820!important;
+ box-shadow:9px 9px 0 #2458e8!important;
+}
+body .game-mode-card.selected,body .frame-card.equipped{
+ background:#d8f36a!important;border-color:#101820!important;
+ box-shadow:6px 6px 0 #2458e8!important;
+}
+body .page h1,body .page h2,body .page h3,body .page h4,
+body .modal h1,body .modal h2,body .modal h3,body .dashboard h1,
+body .dashboard h2,body .dashboard h3,body .by6-panel h2{
+ color:#101820!important;line-height:1.55!important;
+}
+body .page p,body .page li,body .page label,body .page small,
+body .page .muted,body .page .description,body .page .hint,
+body .modal p,body .modal small,body .dashboard p,body .dashboard small,
+body .by6-panel p,body .by6-panel small,body .stat span{
+ color:#66717b!important;line-height:1.9!important;
+}
+body .page .gradient,body .page .gradient-text,body .page .text-gradient,
+body .page .bracket-title,body .page .poet-hall-title{
+ background-image:linear-gradient(100deg,#2458e8,#ff6138)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important;color:transparent!important;
+}
+body .pill,body .tag,body .badge,body .chip,body .notice{
+ background:#d8f36a!important;color:#101820!important;border:1px solid #101820!important;
+}
+body .notice.success,body .success,body .correct,body .road-feedback.success{
+ background:#e9f5c5!important;border-color:#327d38!important;color:#245b2b!important;
+}
+body .notice.error,body .error,body .wrong,body .road-feedback.error{
+ background:#ffe0d7!important;border-color:#ff6138!important;color:#9d321d!important;
+}
+body .warning,body .pending{background:#fff0c2!important;color:#765016!important}
+body input,body select,body textarea,body .field input,body .field select,body .field textarea{
+ background:#fff!important;color:#101820!important;border:1px solid #101820!important;
+ caret-color:#2458e8!important;box-shadow:none!important;
+}
+body input::placeholder,body textarea::placeholder{color:#66717b!important;opacity:1!important}
+body input:focus,body select:focus,body textarea:focus{
+ border-color:#2458e8!important;box-shadow:3px 3px 0 #d8f36a!important;outline:none!important;
+}
+body select option{background:#fff!important;color:#101820!important}
+body .modal,body .dialog,body .popup,body .drawer,body .sheet,
+body .beyto-modal-card,body .by6-panel{
+ background:#f4f1e8!important;color:#101820!important;border:1px solid #101820!important;
+ box-shadow:9px 9px 0 #ff6138!important;
+}
+body .modal-backdrop,body .beyto-modal-backdrop{
+ background:#101820c9!important;backdrop-filter:blur(7px)!important;
+}
+body th{background:#2458e8!important;color:#fff!important}
+body td{color:#101820!important}
+body table,body th,body td{border-color:#10182055!important}
+body .answer:hover:not(:disabled){background:#d8f36a!important;color:#101820!important;border-color:#101820!important}
+body .answer.correct{background:#e9f5c5!important;border-color:#327d38!important;color:#245b2b!important}
+body .answer.wrong{background:#ffe0d7!important;border-color:#ff6138!important;color:#9d321d!important}
+body .progress span,body .timer-trackbar span,body .road-timer-track span{
+ background:linear-gradient(90deg,#2458e8,#7895ff,#d8f36a)!important;
+}
+body .timer-orb{color:#101820!important;background:conic-gradient(#2458e8 var(--timer-progress),#d9d5ca 0)!important}
+body .timer-orb:before{background:#f4f1e8!important}
+body .timer-label,body .poem-gap,body .road-season-stats b,
+body .road-checkpoint.active,body .road-stage-pin{color:#2458e8!important}
+body .poem-gap{border-color:#2458e8!important}
+body .road-checkpoint.active,body .road-stage-pin{border-color:#2458e8!important;box-shadow:3px 3px 0 #d8f36a!important}
+body .by6-panel:before{background:linear-gradient(90deg,#2458e8,#ff6138,#d8f36a)!important}
+body button,body input,body select,body textarea{max-width:100%!important}
+body button{overflow-wrap:anywhere!important;white-space:normal!important;line-height:1.65!important}
+body h1,body h2,body h3,body h4,body p,body small,body label,body td,body th,body a{
+ overflow-wrap:anywhere!important;word-break:normal!important;
+}
+body .page,body .content,body .glass,body .modal,body .feature,body .stat,
+body .price-card,body .frame-card,body .arena-card{min-width:0!important}
+@media(max-width:650px){
+ body .hero h1{line-height:1.2!important}
+ body .btn{max-width:100%!important}
+ body .content{padding:15px!important}
+ body .modal{max-height:88dvh!important}
+ body .page,body .content,body .glass,body .modal{min-width:0!important;max-width:100%!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+
 </body></html>
