@@ -889,7 +889,104 @@ input,textarea,select,button{font-weight:800!important}
 .ferdowsi-mode-option{border:1px solid #d6b66a55;border-radius:17px;background:#ffffff08;padding:17px;text-align:right;display:flex;flex-direction:column;gap:8px;min-height:145px}
 .ferdowsi-mode-option.event{background:linear-gradient(145deg,#4b361d,#1b1b29);border-color:#e8c879aa}.ferdowsi-mode-option b{font-size:17px;color:#ffe7a7}.ferdowsi-mode-option small{color:var(--muted);line-height:1.8}.ferdowsi-mode-option button{margin-top:auto}
 @media(max-width:600px){.ferdowsi-shop-grid,.ferdowsi-mode-options{grid-template-columns:1fr}.ferdowsi-shop{padding:15px}.ferdowsi-mode-dialog{padding:20px}}
-</style></head><body>
+</style><style id="beyto-arcade-theme">
+
+/* ===== BEYTO ARCADE THEME — unified global skin ===== */
+:root{
+ --bg:#080d1b!important;--panel:rgba(18,24,45,.94)!important;
+ --line:rgba(138,117,255,.34)!important;--purple:#8a75ff!important;
+ --pink:#ff6d91!important;--cyan:#d7ff67!important;--gold:#d7ff67!important;
+ --text:#f5f7ff!important;--muted:#c5cbe0!important;--green:#d7ff67!important;
+ color-scheme:dark;
+}
+html,body{background-color:#080d1b!important;color:#f5f7ff!important}
+body{
+ background-image:radial-gradient(ellipse at 12% 8%,rgba(138,117,255,.22),transparent 36%),
+ radial-gradient(ellipse at 90% 25%,rgba(215,255,103,.10),transparent 34%),
+ linear-gradient(180deg,#080d1b 0%,#0b1022 58%,#080d1b 100%)!important;
+}
+body:before{
+ background:radial-gradient(ellipse at 15% 10%,#8a75ff35,transparent 42%),
+ radial-gradient(ellipse at 88% 35%,#d7ff6720,transparent 40%),
+ radial-gradient(ellipse at 45% 100%,#ff6d9120,transparent 44%)!important;
+}
+.topbar{background:rgba(8,13,27,.94)!important;border-bottom:1px solid rgba(138,117,255,.35)!important;box-shadow:0 8px 30px #0005}
+.brand-symbol,.btn:not(.secondary):not(.danger):not(.cyan){
+ background:linear-gradient(115deg,#8a75ff 0%,#6254d9 48%,#d7ff67 130%)!important;
+ color:#080d1b!important;border-color:#d7ff6755!important;box-shadow:0 0 22px #8a75ff38,0 0 12px #d7ff6720!important;
+}
+.btn.secondary,.ghost{background:linear-gradient(135deg,#171d36,#11182d)!important;border:1px solid #8a75ff55!important;color:#f5f7ff!important}
+.btn.cyan{background:linear-gradient(120deg,#d7ff67,#8a75ff)!important;color:#090d1b!important}
+.btn.danger{background:linear-gradient(120deg,#ff6d91,#a92c62)!important;color:#fff!important}
+.btn:hover,.navlinks button:hover,.navlinks button.active,.ghost:hover{border-color:#d7ff67!important;box-shadow:0 0 18px #8a75ff40!important}
+.glass,.content,.feature,.stat,.price-card,.frame-card,.match,.mode-card,.vip-banner,
+.poet-hall-card,.poet-hall-inner,.road-season-banner,.road-location-card,
+.road-question,.road-timer-box,.answer,.game-mode-card,.modal,.dashboard,
+.toast,.admin-fab,.friend-card,.question-timer{
+ background-color:rgba(17,24,45,.94)!important;
+ background-image:linear-gradient(140deg,rgba(138,117,255,.13),rgba(215,255,103,.035) 62%,rgba(255,109,145,.045))!important;
+ border-color:rgba(138,117,255,.42)!important;color:#f5f7ff!important;
+ box-shadow:0 14px 42px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+.feature:hover,.price-card:hover,.frame-card:hover,.road-location-card:not(.locked):hover,
+.game-mode-card:hover{border-color:#d7ff67!important;box-shadow:0 0 28px #8a75ff45,0 12px 32px #0005!important}
+.game-mode-card.selected,.frame-card.equipped{border-color:#d7ff67!important;box-shadow:0 0 0 2px #d7ff6730,0 0 28px #8a75ff55!important}
+.game-mode-card.selected:after{background:#d7ff67!important;color:#080d1b!important}
+.gradient,.bracket-title{background-image:linear-gradient(100deg,#d7ff67,#a99dff,#ff8eaa,#d7ff67)!important}
+.hero h1,.section-head h2,.page-title,.page-head h1,.modal h2,.feature h3,
+.price-card h3,.frame-card h3,.road-location-card h3,.poet-hall-title{color:#f5f7ff}
+.hero p,.muted,.feature p,.price-card p,.frame-card p,.modal p,
+.page p,.page small,.footer,.stat span{color:#c5cbe0}
+.pill,.tag,.notice{background:rgba(138,117,255,.13)!important;border-color:#8a75ff66!important;color:#e8e5ff!important}
+.notice.success{background:#d7ff6716!important;border-color:#d7ff6770!important;color:#eaffad!important}
+.notice.error{background:#ff6d9118!important;border-color:#ff6d9170!important;color:#ffc1d0!important}
+.field input,.field select,.field textarea,input,select,textarea{
+ background:#0b1225!important;color:#f5f7ff!important;border-color:#7164c8!important;
+}
+.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus{
+ border-color:#d7ff67!important;box-shadow:0 0 0 3px #d7ff671c!important;outline:none!important;
+}
+.field label,th{color:#e8e5ff!important}
+td{color:#f0f2ff!important}
+th{background:#171d36!important}
+.answer:hover:not(:disabled){background:#8a75ff28!important;border-color:#d7ff67!important}
+.answer.correct,.road-feedback.success{border-color:#d7ff67!important;color:#eaffad!important;background:#d7ff6718!important}
+.answer.wrong,.road-feedback.error{border-color:#ff6d91!important;color:#ffc1d0!important;background:#ff6d9118!important}
+.progress span,.timer-trackbar span,.road-timer-track span{background:linear-gradient(90deg,#8a75ff,#d7ff67,#ff6d91)!important}
+.timer-orb{color:#11182d!important;background:conic-gradient(#d7ff67 var(--timer-progress),#292f49 0)!important}
+.timer-orb:before{background:#11182d!important}
+.timer-label{color:#d7ff67!important}.timer-sub{color:#c5cbe0!important}
+.poem-gap{color:#d7ff67!important;border-color:#d7ff67!important}
+.poet-hall-badge{background:linear-gradient(135deg,#d7ff67,#a99dff)!important;color:#101426!important}
+.road-season-stats b,.road-checkpoint.active,.road-stage-pin{color:#d7ff67!important}
+.road-checkpoint.active,.road-stage-pin{border-color:#d7ff67!important;box-shadow:0 0 18px #d7ff6755!important}
+.answer-stage-card{background:rgba(14,20,39,.96)!important;border-color:#8a75ff!important}
+.answer-stage-title{ text-shadow:4px 4px 0 #8a75ff,0 0 28px #d7ff6744!important}
+.answer-stage.correct .answer-stage-title{color:#d7ff67!important}
+.answer-stage.wrong .answer-stage-title{color:#ff6d91!important}
+.friend-card{color:#f5f7ff!important}
+.friend-card-name{color:#f5f7ff!important}.friend-empty-note{color:#c5cbe0!important}
+button,input,select,textarea{max-width:100%}
+button{white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+h1,h2,h3,h4,p,small,label,span,b,strong,td,th,a{
+ overflow-wrap:anywhere;word-break:normal;
+}
+.page,.content,.glass,.modal,.feature,.stat,.price-card,.frame-card{min-width:0}
+.page-title,.section-head h2{line-height:1.55}
+p{line-height:1.95}
+@media(max-width:650px){
+ .hero h1{line-height:1.2}
+ .btn{max-width:100%}
+ .navlinks{scrollbar-width:thin}
+ .content{padding:15px!important}
+ .modal{max-height:88dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important}
+}
+
+</style>
+</head><body>
 <div id="studioIntro" role="status" aria-label="استودیو لایت"><div class="studio-intro-stars"></div><div class="studio-intro-orbit"></div><div class="studio-intro-center"><div class="studio-intro-kicker">A NEW WORLD IS LOADING INTO LIGHT</div><h1 id="studioIntroTitle" class="studio-intro-title" aria-label="استودیو لایت">استودیو لایت</h1><p class="studio-intro-subtitle">خلاقیت، خیال، تجربه ای تازه</p></div></div>
 <canvas id="particles"></canvas><div class="aurora a"></div><div class="aurora b"></div><div class="aurora c"></div>
 <header class="topbar"><div class="wrap nav"><nav class="navlinks" id="mainNavMenu" aria-label="منوی اصلی"><button data-nav="home" class="active" onclick="go('home')">⌂ خانه</button><button data-nav="solo" onclick="go('solo')">▣ بازی اصلی</button><button data-nav="duel" onclick="go('duel')">⚔ دوئل شاعران</button><button data-nav="road" onclick="go('road')">✎ جاده شعر</button><button data-nav="friends" onclick="go('friends')">♧ دورهمی</button><button data-nav="tournaments" onclick="go('tournaments')">♛ تورنمنت حذفی</button><button data-nav="store" onclick="go('store')">🛍️ فروشگاه</button><button data-nav="rank" onclick="go('rank')">★ لیگ هفتگی</button><button data-nav="guide" onclick="go('guide')">§ راهنمای کامل</button><button onclick="go('profile')">● پروفایل و تنظیمات</button><button onclick="openAuth()">▣ ورود / ثبت نام</button></nav><button class="ghost nav-home-brand" onclick="go('home')" aria-label="خانه بیتو"><span class="brand"><span class="brand-symbol">ب</span><span>بیتو</span></span></button><div class="nav-auth-actions" id="navAuthActions"><button class="nav-auth-cta register" id="navRegisterBtn" onclick="openAuthMode('register')">عضویت</button><button class="nav-auth-cta" id="navLoginBtn" onclick="openAuthMode('login')">ورود</button></div><div class="nav-actions"><span id="navBalance" class="pill hidden" title="موجودی سکه"><span aria-hidden="true">●</span> <b id="navCoins">۰</b></span><button id="navAuth" class="icon-nav-btn" onclick="openAuth()" aria-label="ورود و ثبت نام" title="ورود / ثبت نام">●</button><button id="navProfile" class="icon-nav-btn secondary hidden" onclick="go('profile')" aria-label="پروفایل" title="پروفایل">●</button></div></div></header>
