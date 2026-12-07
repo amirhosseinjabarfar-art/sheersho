@@ -2178,7 +2178,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGraphicsSetting
    if(!Number.isFinite(count)||count<1||count>max)return toast('تعداد سؤال از حد مجاز این دورهمی بیشتر است.');
    if(!Number.isFinite(rounds)||rounds<1||rounds>(gather.vip?100:10))return toast('تعداد دورها معتبر نیست.');
    if(!gather.vip&&names.length>2)return toast('دورهمی رایگان حداکثر ۲ تیم دارد.');
-   if(gather.vip){if(!sessionUser){openAuth();return}const v=await refreshVip();if(!v.active)return toast('برای شروع دورهمی VIP اشتراک فعال لازم است.')}
+   if(gather.vip){let v;try{v=await refreshVip()}catch{}if(!v?.active){openBeytoVipDialog('دورهمی VIP');return}}
    gather.mode=$('gatherMode').value==='multiple'?'multiple':'blank';gather.players=names;gather.scores=names.map(()=>0);gather.tieCandidates=[];gather.winner=null;gather.rounds=rounds;
    const total=Math.min(count,rounds*names.length,playable.length),pool=shuffle([...playable]).slice(0,total);
    if(gather.mode==='multiple')pool.forEach(q=>buildChoices(q,playable));
