@@ -5,8 +5,8 @@
         android:usesCleartextTraffic="false"
         android:label="بیتو"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
-        android:icon="@drawable/ic_beyto"
-        android:roundIcon="@drawable/ic_beyto"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
